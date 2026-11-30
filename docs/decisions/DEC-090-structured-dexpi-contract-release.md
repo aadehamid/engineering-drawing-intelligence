@@ -18,7 +18,9 @@ against without waiting for flat-drawing PDF or CAD extraction.
    `schemas/structured-dexpi-release-manifest.json` (validated by
    `schemas/structured-dexpi-contract-manifest.schema.json` and
    `scripts/contract_manifest.py`) pins the four structured-DEXPI contract
-   artifacts by exact SHA-256 under release `structured-dexpi-v1.0.0`.
+   artifacts by exact SHA-256 under release `structured-dexpi-v1.0.0`. This
+   manifest-verification practice is captured in section 7 of
+   [the delivery playbook](../delivery-playbook.md).
 2. **Scope this contract release strictly to the structured DEXPI path.**
    Flat-drawing PDF and CAD extraction stays out of scope for
    `structured-dexpi-v1.0.0` (`flat_drawing_extraction_included: false`).
@@ -26,8 +28,7 @@ against without waiting for flat-drawing PDF or CAD extraction.
    discipline convention (not read from git tags by `contract_manifest.py`),
    editing any pinned contract file after a release tag is published requires
    bumping `CONTRACT_RELEASE` in `scripts/contract_manifest.py` before running
-   `contract_manifest.py write`. This practice is captured in section 7 of
-   [the delivery playbook](../delivery-playbook.md).
+   `contract_manifest.py write`.
 
 ## Alternatives considered
 
