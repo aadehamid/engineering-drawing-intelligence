@@ -28,6 +28,8 @@ uv run --locked python scripts/test_load_p3d.py
 uv run --locked python scripts/test_load_sps.py
 uv run --locked python scripts/dexpi_pins.py check
 uv run --locked python scripts/test_dexpi_pins.py
+uv run --locked python scripts/contract_manifest.py check
+uv run --locked python scripts/test_contract_manifest.py
 uv run --locked python scripts/test_extract_p3d.py
 uv run --locked python scripts/test_extract_sps.py
 uv run --locked python scripts/test_graph_publish.py
