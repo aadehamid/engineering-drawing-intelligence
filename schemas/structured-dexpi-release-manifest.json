@@ -8,7 +8,7 @@
     {
       "name": "Canonical Engineering World Schema",
       "path": "schemas/canonical-world.schema.json",
-      "role": "Structured DEXPI equipment, functional position, connector, and revision JSON Schema",
+      "role": "JSON Schema for hand-authored canonical worlds: nodes, edges, and revisions from a named base",
       "sha256": "dec391d4b5f73fd206788cdf171c212a8890ad4043cd7c6a4c248283f2b0c498"
     },
     {
@@ -26,7 +26,7 @@
     {
       "name": "Logical Data and Publication Contracts",
       "path": "docs/LIONG-005-data-contracts.md",
-      "role": "Engineering publication, review receipt, and directed topology boundary specification",
+      "role": "Draft logical records, time fields, DEXPI mapping boundary, and revision processing contracts",
       "sha256": "4da3e0653050487eca93ce64e9443b6d45882f387d05b2424eef3ef2c06542a8"
     }
   ]

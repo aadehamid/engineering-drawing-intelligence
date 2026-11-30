@@ -29,7 +29,7 @@ PINNED_ARTIFACTS: tuple[tuple[str, str, str], ...] = (
     (
         "Canonical Engineering World Schema",
         "schemas/canonical-world.schema.json",
-        "Structured DEXPI equipment, functional position, connector, and revision JSON Schema",
+        "JSON Schema for hand-authored canonical worlds: nodes, edges, and revisions from a named base",
     ),
     (
         "Transactional Outbox DDL",
@@ -44,7 +44,7 @@ PINNED_ARTIFACTS: tuple[tuple[str, str, str], ...] = (
     (
         "Logical Data and Publication Contracts",
         "docs/LIONG-005-data-contracts.md",
-        "Engineering publication, review receipt, and directed topology boundary specification",
+        "Draft logical records, time fields, DEXPI mapping boundary, and revision processing contracts",
     ),
 )
 
