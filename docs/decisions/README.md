@@ -84,7 +84,7 @@ state; a register row links here when its decision has a record.
 | [DEC-087](DEC-087-slice-backend-parameter.md) | The slice runner takes the backend as a parameter; in CI, one W-SP run publishes through Neo4j and another reads the loaded SQL Server backend | Decided | 2026-10-19 |
 | [DEC-088](DEC-088-plm-rdl-mapping-experiment.md) | A bounded PLM-RDL equipment mapping experiment precedes any vocabulary reuse | Decided | 2026-11-08 |
 | [DEC-089](DEC-089-registered-candidates-posture.md) | The registered ontology candidates stay references, and the PageIndex demo is bounded to the synthetic fixtures | Decided | 2026-11-08 |
-| [DEC-090](DEC-090-structured-dexpi-contract-release.md) | Publish a versioned structured-DEXPI contract release manifest pinned by SHA-256 | Proposed | 2026-11-30 |
+| [DEC-090](DEC-090-structured-dexpi-contract-release.md) | Publish a versioned structured-DEXPI contract release manifest pinned by SHA-256 | Decided | 2026-11-30 |
 
 ## Record format
 

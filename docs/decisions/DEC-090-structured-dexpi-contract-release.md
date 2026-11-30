@@ -1,6 +1,6 @@
 # DEC-090: Publish a versioned structured-DEXPI contract release manifest pinned by SHA-256
 
-Status: Proposed
+Status: Decided
 Date: 2026-11-30
 
 ## Context
@@ -41,11 +41,13 @@ against without waiting for flat-drawing PDF or CAD extraction.
 
 ## Owner's words
 
-Pending owner approval of the four-file SHA-256 manifest mechanism and initial
-structured-dexpi-v1.0.0 tag. For downstream scope context, the owner wrote in
-the consuming repository on 2026-11-29:
+On 2026-11-30, after reviewing merged PR #60 and the question asking whether to
+approve DEC-090 to flip it to Decided and cut the structured-dexpi-v1.0.0
+release tag, the owner replied to item 1.
 
-> Option A: Narrow EDI R6 gate to tagged structured-DEXPI release and defer GAP-005 beyond R6
+The owner answered:
+
+> approved
 
 ## Evidence
 
