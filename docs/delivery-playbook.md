@@ -201,9 +201,6 @@ checksum matching, metadata drift, and write-then-check round trips.
    exported schema or contract document with its exact SHA-256 checksum and release
    identifier, and assert exact equality against a fresh build in CI so checksum or
    metadata drift fails closed.
-2. **Bump the release identifier before changing a tagged contract.** Keep an already
-   published tag immutable by incrementing the contract release identifier whenever
-   any pinned file changes after publication.
 
 ## Appendix: notes on DEXPI as of 2026-10
 

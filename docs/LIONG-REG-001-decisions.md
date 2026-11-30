@@ -146,10 +146,15 @@ except DEC-077's three least-settled choices, which the owner approved in
 | DEC-109 | Drawing-baseline acceptance versus engineering approval | Permit initial publication with engineering decision not applicable; require distinct source approval and a new approved baseline publication before engineering proposals use it as their base. Never relabel historical acceptance as approval | Project owner, LIONG-005/008 |
 | DEC-110 | Pluggable parsing and visual interpretation versus OCR-centric custom extraction | Compare LiteParse, hosted parsers, document models and a general vision-language model in their respective roles; treat SAM 3 as an optional segmentation experiment, not a parser or graph generator | Project owner, LIONG-005/007/010 |
 | DEC-111 | Evidence-based model admission versus adoption from general benchmarks | Require engineering fixtures, source-region checks, repeat-run records, hardware/cost cohorts and license/data-processing review before selection; no downstream publication authority for model outputs | Project owner, LIONG-007/009/010 |
-| DEC-090 | Versioned structured-DEXPI SHA-256 contract release manifest versus raw commit pins | Publish `schemas/structured-dexpi-release-manifest.json` (`structured-dexpi-v1.0.0`, flat-drawing extraction out of scope) verified in CI; awaiting owner approval before cutting the release tag ([record](decisions/DEC-090-structured-dexpi-contract-release.md)) | Project owner |
 
 These are proposal groups. Document-local gate IDs retain finer-grained evidence
 requirements. Approval must identify which groups or sections it covers.
+
+### Individual proposed decision records
+
+| ID | Proposal | Status | Authoritative location |
+| --- | --- | --- | --- |
+| DEC-090 | Publish `schemas/structured-dexpi-release-manifest.json` (`structured-dexpi-v1.0.0`, flat-drawing extraction out of scope) verified in CI; awaiting owner approval before cutting the release tag | Proposed | [record](decisions/DEC-090-structured-dexpi-contract-release.md) |
 
 ## Facts and assumptions
 
