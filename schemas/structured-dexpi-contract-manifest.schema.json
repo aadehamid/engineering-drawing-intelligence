@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/aadehamid/engineering-drawing-intelligence/schemas/structured-dexpi-contract-manifest.schema.json",
+  "$id": "https://github.com/aadehamid/engineering-drawing-intelligence/blob/main/schemas/structured-dexpi-contract-manifest.schema.json",
   "title": "Structured DEXPI Contract Release Manifest",
   "description": "Machine-readable release manifest pinning the structured DEXPI 2.0.1 contract artifacts published by engineering-drawing-intelligence.",
   "type": "object",
@@ -37,6 +37,7 @@
     "artifacts": {
       "type": "array",
       "minItems": 4,
+      "uniqueItems": true,
       "items": {
         "type": "object",
         "additionalProperties": false,

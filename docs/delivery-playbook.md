@@ -192,6 +192,12 @@ Worked example: the team ran an accepted revision and then a rejected one into t
 same folder. Before the fix, the accepted run's published graph sat beside the
 rejection's result.
 
+- **Pin published contract releases by SHA-256 and require a version bump on change.**
+  Keep a machine-verified manifest listing every published schema or contract file
+  and its SHA-256 digest (`DEC-090`). Verify exact equality against a fresh build
+  in CI so metadata or checksum drift fails closed, and bump the release identifier
+  whenever any pinned file changes after a tag is cut.
+
 ## Appendix: notes on DEXPI as of 2026-10
 
 These are facts about the standard as checked on 2026-10-13. Check them again

@@ -4,6 +4,10 @@
 `schemas/structured-dexpi-release-manifest.json` pins exact SHA-256 digests of the
 structured DEXPI 2.0.1 contract files that downstream consumers may pin against.
 Flat-drawing PDF/CAD extraction is explicitly out of scope for this contract release.
+
+Immutability rule: once a git tag for `CONTRACT_RELEASE` is published, any edit to a
+pinned artifact requires bumping `CONTRACT_RELEASE` here before regenerating the
+manifest with `uv run --locked python scripts/contract_manifest.py write`.
 """
 from __future__ import annotations
 
@@ -44,6 +48,12 @@ PINNED_ARTIFACTS: tuple[tuple[str, str, str], ...] = (
     ),
 )
 
+REMEDIATION_HINT = (
+    "If this release tag is already published, bump CONTRACT_RELEASE in "
+    "scripts/contract_manifest.py first, then run: "
+    "uv run --locked python scripts/contract_manifest.py write"
+)
+
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -74,18 +84,24 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
 
 
 def errors(root: Path = ROOT, manifest_path: Path | None = None) -> list[str]:
-    target = manifest_path or (root / "schemas" / "structured-dexpi-release-manifest.json")
-    schema_file = root / "schemas" / "structured-dexpi-contract-manifest.schema.json"
+    target = manifest_path or (
+        MANIFEST_PATH if root == ROOT else root / "schemas" / "structured-dexpi-release-manifest.json"
+    )
+    schema_file = (
+        MANIFEST_SCHEMA
+        if root == ROOT
+        else root / "schemas" / "structured-dexpi-contract-manifest.schema.json"
+    )
     problems: list[str] = []
     if not schema_file.is_file():
-        return [f"missing schema: {schema_file.relative_to(root)}"]
+        return [f"missing schema: {schema_file}"]
     if not target.is_file():
-        return [f"missing manifest: {target}"]
+        return [f"missing manifest: {target}. {REMEDIATION_HINT}"]
     try:
         schema = json.loads(schema_file.read_text(encoding="utf-8"))
         data = json.loads(target.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        return [f"invalid JSON: {exc}"]
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        return [f"unreadable JSON manifest: {exc}"]
 
     validator = Draft202012Validator(schema)
     for err in sorted(validator.iter_errors(data), key=lambda e: list(e.path)):
@@ -93,31 +109,55 @@ def errors(root: Path = ROOT, manifest_path: Path | None = None) -> list[str]:
     if problems:
         return problems
 
-    expected_paths = {rel for _, rel, _ in PINNED_ARTIFACTS}
-    found_paths = {entry["path"] for entry in data["artifacts"]}
-    for missing in sorted(expected_paths - found_paths):
-        problems.append(f"{missing}: required contract artifact missing from manifest")
-    for extra in sorted(found_paths - expected_paths):
-        problems.append(f"{extra}: unexpected artifact listed in manifest")
+    try:
+        expected = build_manifest(root)
+    except FileNotFoundError as exc:
+        return [str(exc)]
 
-    for entry in data["artifacts"]:
-        rel = entry["path"]
-        artifact_file = root / rel
-        if not artifact_file.is_file():
-            problems.append(f"{rel}: file does not exist")
-            continue
-        actual = _sha256(artifact_file)
-        if actual != entry["sha256"]:
+    if data != expected:
+        if data.get("contract_release") != expected["contract_release"]:
             problems.append(
-                f"{rel}: SHA-256 {actual} does not match manifest {entry['sha256']}"
+                f"contract_release {data.get('contract_release')!r} != expected {expected['contract_release']!r}"
             )
+        if data.get("dexpi_standard_version") != expected["dexpi_standard_version"]:
+            problems.append(
+                f"dexpi_standard_version {data.get('dexpi_standard_version')!r} != expected {expected['dexpi_standard_version']!r}"
+            )
+        expected_by_path = {entry["path"]: entry for entry in expected["artifacts"]}
+        found_paths = [entry["path"] for entry in data["artifacts"]]
+        if len(found_paths) != len(set(found_paths)):
+            problems.append("duplicate artifact paths found in manifest")
+        for missing in sorted(set(expected_by_path) - set(found_paths)):
+            problems.append(f"{missing}: required contract artifact missing from manifest")
+        for extra in sorted(set(found_paths) - set(expected_by_path)):
+            problems.append(f"{extra}: unexpected artifact listed in manifest")
+        for entry in data["artifacts"]:
+            exp = expected_by_path.get(entry["path"])
+            if exp is not None and entry != exp:
+                if entry["sha256"] != exp["sha256"]:
+                    problems.append(
+                        f"{entry['path']}: SHA-256 {exp['sha256']} does not match manifest {entry['sha256']}"
+                    )
+                if entry["name"] != exp["name"] or entry["role"] != exp["role"]:
+                    problems.append(f"{entry['path']}: artifact name or role differs from expected contract")
+        if not problems:
+            problems.append("manifest does not match generated contract manifest")
+        problems.append(REMEDIATION_HINT)
     return problems
+
+
+def write_manifest(root: Path = ROOT, manifest_path: Path | None = None) -> dict[str, Any]:
+    target = manifest_path or (
+        MANIFEST_PATH if root == ROOT else root / "schemas" / "structured-dexpi-release-manifest.json"
+    )
+    payload = build_manifest(root)
+    target.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return payload
 
 
 def main(argv: list[str]) -> int:
     if argv == ["write"]:
-        payload = build_manifest()
-        MANIFEST_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        payload = write_manifest()
         print(f"Wrote {MANIFEST_PATH.relative_to(ROOT)} ({len(payload['artifacts'])} artifacts)")
         return 0
     if argv == ["check"]:
