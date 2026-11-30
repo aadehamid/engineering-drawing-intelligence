@@ -192,6 +192,16 @@ Worked example: the team ran an accepted revision and then a rejected one into t
 same folder. Before the fix, the accepted run's published graph sat beside the
 rejection's result.
 
+## 7. Pin published contract releases by hash
+
+Status: Proven. It rests on automated contract-manifest tests verifying schema rules,
+checksum matching, metadata drift, and write-then-check round trips.
+
+1. **Publish a machine-verified manifest of every pinned contract file.** Record each
+   exported schema or contract document with its exact SHA-256 checksum and release
+   identifier, and assert exact equality against a fresh build in CI so checksum or
+   metadata drift fails closed.
+
 ## Appendix: notes on DEXPI as of 2026-10
 
 These are facts about the standard as checked on 2026-10-13. Check them again

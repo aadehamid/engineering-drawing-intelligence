@@ -39,6 +39,17 @@ commit. The checks read Markdown with a CommonMark parser. Archived Markdown hol
 raw HTML outside code. Every relative link in it must point to another archived file
 or to the archive itself, and no link target holds whitespace or a control character.
 
+The structured-DEXPI contract release manifest (`schemas/structured-dexpi-release-manifest.json`,
+proposed in [DEC-090](docs/decisions/DEC-090-structured-dexpi-contract-release.md)) hashes
+`schemas/canonical-world.schema.json`, `schemas/outbox.sql`,
+`standards/dexpi/2.0.1/MANIFEST.json`, and `docs/LIONG-005-data-contracts.md`.
+`scripts/contract_manifest.py check` enforces exact equality between the committed
+manifest and a fresh build. A change to any pinned file requires running
+`uv run --locked python scripts/contract_manifest.py write` in the same commit; as a
+release convention (not read from git tags by the script), bump `CONTRACT_RELEASE`
+in `scripts/contract_manifest.py` before regenerating if a tag for the current value
+has already been published.
+
 ## Review
 
 Reviewers apply [REVIEW_STANDARDS.md](REVIEW_STANDARDS.md) to every pull request,

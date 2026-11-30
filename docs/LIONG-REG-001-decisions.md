@@ -150,6 +150,12 @@ except DEC-077's three least-settled choices, which the owner approved in
 These are proposal groups. Document-local gate IDs retain finer-grained evidence
 requirements. Approval must identify which groups or sections it covers.
 
+### Individual proposed decision records
+
+| ID | Proposal | Status | Authoritative location |
+| --- | --- | --- | --- |
+| DEC-090 | Publish `schemas/structured-dexpi-release-manifest.json` (`structured-dexpi-v1.0.0`, flat-drawing extraction out of scope) verified in CI; awaiting owner approval before cutting the release tag | Proposed | [record](decisions/DEC-090-structured-dexpi-contract-release.md) |
+
 ## Facts and assumptions
 
 | ID | Classification | Statement | Evidence or boundary |
