@@ -103,6 +103,7 @@ Later provider, independence, role, and drafting confirmations are recorded here
 | DEC-080 | The agent decides open questions for the owner during the MILESTONE-001b night run | Owner chose the option "Yes, decide for me" | [record](decisions/DEC-080-milestone-001b-night-delegation.md) |
 | DEC-088 | A bounded PLM-RDL equipment mapping experiment precedes any vocabulary reuse | Owner answered: "I like your recommendations. let us act on them." | [record](decisions/DEC-088-plm-rdl-mapping-experiment.md) |
 | DEC-089 | The registered ontology candidates stay references, and the PageIndex demo is bounded to the synthetic fixtures | Owner answered: "I like your recommendations. let us act on them." | [record](decisions/DEC-089-registered-candidates-posture.md) |
+| DEC-090 | Publish a versioned structured-DEXPI contract release manifest pinned by SHA-256 | Owner answered: "approved" | [record](decisions/DEC-090-structured-dexpi-contract-release.md) |
 
 ## Decisions made under delegation
 
@@ -149,12 +150,6 @@ except DEC-077's three least-settled choices, which the owner approved in
 
 These are proposal groups. Document-local gate IDs retain finer-grained evidence
 requirements. Approval must identify which groups or sections it covers.
-
-### Individual proposed decision records
-
-| ID | Proposal | Status | Authoritative location |
-| --- | --- | --- | --- |
-| DEC-090 | Publish `schemas/structured-dexpi-release-manifest.json` (`structured-dexpi-v1.0.0`, flat-drawing extraction out of scope) verified in CI; awaiting owner approval before cutting the release tag | Proposed | [record](decisions/DEC-090-structured-dexpi-contract-release.md) |
 
 ## Facts and assumptions
 

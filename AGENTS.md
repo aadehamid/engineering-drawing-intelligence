@@ -40,7 +40,7 @@ raw HTML outside code. Every relative link in it must point to another archived 
 or to the archive itself, and no link target holds whitespace or a control character.
 
 The structured-DEXPI contract release manifest (`schemas/structured-dexpi-release-manifest.json`,
-proposed in [DEC-090](docs/decisions/DEC-090-structured-dexpi-contract-release.md)) hashes
+defined in [DEC-090](docs/decisions/DEC-090-structured-dexpi-contract-release.md)) hashes
 `schemas/canonical-world.schema.json`, `schemas/outbox.sql`,
 `standards/dexpi/2.0.1/MANIFEST.json`, and `docs/LIONG-005-data-contracts.md`.
 `scripts/contract_manifest.py check` enforces exact equality between the committed

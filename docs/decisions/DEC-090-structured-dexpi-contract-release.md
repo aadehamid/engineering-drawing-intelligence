@@ -1,6 +1,6 @@
 # DEC-090: Publish a versioned structured-DEXPI contract release manifest pinned by SHA-256
 
-Status: Proposed
+Status: Decided
 Date: 2026-11-30
 
 ## Context
@@ -29,6 +29,10 @@ against without waiting for flat-drawing PDF or CAD extraction.
    editing any pinned contract file after a release tag is published requires
    bumping `CONTRACT_RELEASE` in `scripts/contract_manifest.py` before running
    `contract_manifest.py write`.
+4. **Publish the initial annotated git release tag `structured-dexpi-v1.0.0`.**
+   Once this record is promoted to `Decided` on `main`, cut and push the
+   annotated git tag `structured-dexpi-v1.0.0` pointing at `main` so downstream
+   consumers can pin an approved structured-DEXPI release.
 
 ## Alternatives considered
 
@@ -41,11 +45,22 @@ against without waiting for flat-drawing PDF or CAD extraction.
 
 ## Owner's words
 
-Pending owner approval of the four-file SHA-256 manifest mechanism and initial
-structured-dexpi-v1.0.0 tag. For downstream scope context, the owner wrote in
-the consuming repository on 2026-11-29:
+For downstream scope context, the owner previously wrote in the consuming
+repository on 2026-11-29:
 
-> Option A: Narrow EDI R6 gate to tagged structured-DEXPI release and defer GAP-005 beyond R6
+"Option A: Narrow EDI R6 gate to tagged structured-DEXPI release and defer GAP-005 beyond R6"
+
+On 2026-11-30, after PR #60 merged the four-file SHA-256 manifest mechanism and
+Proposed DEC-090, the agent asked in the session:
+
+1. EDI (DEC-090): "Do you approve DEC-090 (four-file SHA-256 structured-DEXPI
+   contract release manifest with flat-drawing extraction out of scope) so I can
+   flip DEC-090 from Proposed to Decided and cut the structured-dexpi-v1.0.0 git
+   release tag?"
+
+The owner answered:
+
+> approved
 
 ## Evidence
 
