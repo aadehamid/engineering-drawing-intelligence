@@ -38,3 +38,4 @@ uv run --locked python scripts/test_dexpi_parse.py
 uv run --locked python scripts/test_dexpi_validate.py
 uv run --locked python scripts/test_compare_answer_key.py
 uv run --locked python scripts/test_run_slice.py
+uv run --locked python scripts/test_controlled_publication.py
