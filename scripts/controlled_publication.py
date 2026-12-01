@@ -656,28 +656,45 @@ class PublicationLedger:
         return self._hydrate_publication(state, chosen_pub) if chosen_pub is not None else None
 
     def query_effective_as_of(self, effective_at: str, *, known_at: str) -> dict[str, Any] | None:
-        """Bitemporal query distinguishing engineering effective time from knowledge time (SCN-007)."""
+        """Bitemporal query distinguishing engineering effective time from knowledge time (SCN-007).
+
+        Builds the effective timeline in publication order for all publications known by
+        `known_at` (applying any temporal corrections known by `known_at`). A later publication
+        supersedes earlier timeline segments starting at or after its effective start, so a later
+        published revision is never shadowed by an earlier superseded or rolled-back publication.
+        """
         eff_target = _parse_iso(effective_at)
         known_target = _parse_iso(known_at)
         state = self._read_state_locked()
 
-        # Start with publications known at `known_target`, using their original `effective_from`.
         effective_overrides: dict[str, datetime] = {}
         for corr in state["temporal_corrections"]:
             if _parse_iso(corr["published_at"]) <= known_target:
                 effective_overrides[corr["target_publication_id"]] = _parse_iso(corr["new_effective_from"])
 
-        best: tuple[datetime, int, str] | None = None
-        for pub_id, pub in state["publications"].items():
-            if _parse_iso(pub["published_at"]) > known_target:
-                continue
-            eff_start = effective_overrides.get(pub_id, _parse_iso(pub["effective_from"]))
-            if eff_start <= eff_target:
-                candidate_key = (eff_start, int(pub["publication_sequence"]), pub_id)
-                if best is None or candidate_key > best:
-                    best = candidate_key
+        known_pubs = [
+            pub
+            for pub in state["publications"].values()
+            if _parse_iso(pub["published_at"]) <= known_target
+        ]
+        known_pubs.sort(key=lambda p: int(p["publication_sequence"]))
 
-        return self._hydrate_publication(state, best[2]) if best is not None else None
+        # Timeline segments: list of (effective_start, publication_id), strictly increasing by start.
+        timeline: list[tuple[datetime, str]] = []
+        for pub in known_pubs:
+            pub_id = pub["publication_id"]
+            eff_start = effective_overrides.get(pub_id, _parse_iso(pub["effective_from"]))
+            # Later publications supersede any earlier segments at or after `eff_start`.
+            timeline = [(start, pid) for start, pid in timeline if start < eff_start]
+            timeline.append((eff_start, pub_id))
+
+        chosen_pub_id: str | None = None
+        for start, pid in timeline:
+            if start <= eff_target:
+                chosen_pub_id = pid
+            else:
+                break
+        return self._hydrate_publication(state, chosen_pub_id) if chosen_pub_id is not None else None
 
     def activate_revision(
         self,
@@ -1065,13 +1082,18 @@ class PublicationLedger:
         *,
         expected_base_publication_id: str,
         actor_role: str,
-        approval_ref: str,
+        rollback_authorization_ref: str,
         moc_ref: str,
         reason: str,
         now: str,
+        effective_from: str | None = None,
     ) -> dict[str, Any]:
         """Publish a new rollback publication referencing an earlier published snapshot (REQ-010).
 
+        Preserves the target publication's `engineering_decision`, `approval_ref`, and
+        `effective_from` (unless an explicit engineering `effective_from` is supplied) so rolling
+        back to a `not_applicable` drawing baseline never relabels it as `approved` (LIONG-008:45)
+        and publication time never stands in for engineering effective time (SCN-007).
         Creates a distinct new `publication_id` so earlier publications stay immutable and stale
         proposals anchored to the target's old `publication_id` do not silently reactivate.
         """
@@ -1081,10 +1103,12 @@ class PublicationLedger:
             )
         target_pub_id = _require_non_empty_str(target_publication_id, "target_publication_id")
         base_pid = _require_non_empty_str(expected_base_publication_id, "expected_base_publication_id")
-        aref = _require_non_empty_str(approval_ref, "approval_ref")
+        rb_auth = _require_non_empty_str(rollback_authorization_ref, "rollback_authorization_ref")
         moc = _require_non_empty_str(moc_ref, "moc_ref")
         why = _require_non_empty_str(reason, "reason")
         _parse_iso(now)
+        if effective_from is not None:
+            _parse_iso(effective_from)
 
         with self._file_lock(exclusive=True):
             state = self._load_disk_unlocked()
@@ -1116,6 +1140,7 @@ class PublicationLedger:
 
             next_pub_seq = int(state["publication_sequence"]) + 1
             new_pub_id = f"pub-{next_pub_seq:04d}"
+            eff_iso = effective_from if effective_from is not None else target_pub["effective_from"]
 
             state["publications"][new_pub_id] = {
                 "publication_id": new_pub_id,
@@ -1126,9 +1151,10 @@ class PublicationLedger:
                 "source_sequence": None,
                 "publication_sequence": next_pub_seq,
                 "published_at": now,
-                "effective_from": now,
-                "engineering_decision": "approved",
-                "approval_ref": aref,
+                "effective_from": eff_iso,
+                "engineering_decision": target_pub["engineering_decision"],
+                "approval_ref": target_pub["approval_ref"],
+                "rollback_authorization_ref": rb_auth,
                 "moc_ref": moc,
                 "reason": why,
                 "actor_role": actor_role,
@@ -1144,7 +1170,9 @@ class PublicationLedger:
                     "previous_publication_id": active_pub_id,
                     "snapshot_id": target_sid,
                     "publication_sequence": next_pub_seq,
-                    "approval_ref": aref,
+                    "engineering_decision": target_pub["engineering_decision"],
+                    "approval_ref": target_pub["approval_ref"],
+                    "rollback_authorization_ref": rb_auth,
                     "moc_ref": moc,
                     "reason": why,
                     "actor_role": actor_role,
@@ -1158,6 +1186,7 @@ class PublicationLedger:
                 "rollback_target_publication_id": target_pub_id,
                 "previous_publication_id": active_pub_id,
                 "snapshot_id": target_sid,
+                "engineering_decision": target_pub["engineering_decision"],
                 "publication_sequence": next_pub_seq,
             }
 
@@ -1282,12 +1311,12 @@ def reconcile_event_stream(
         valid_candidates.append((raw_seq, raw_eid.strip(), ev))
 
     valid_candidates.sort(key=lambda item: (item[0], item[1]))
-    missing_sequences: set[int] = set()
+    parked_sequences: set[int] = set()
 
     for seq, event_id, ev in valid_candidates:
         expected_next = ledger.last_source_sequence + 1
         if seq > expected_next:
-            missing_sequences.update(range(expected_next, seq))
+            parked_sequences.add(seq)
             parked.append(
                 {
                     "event_id": event_id,
@@ -1323,6 +1352,13 @@ def reconcile_event_stream(
         except (gp.PublishError, PublicationControlError) as exc:
             rejected.append({"event_id": event_id, "sequence": seq, "reason": str(exc)})
 
+    missing_sequences: list[int] = []
+    if parked_sequences:
+        first_expected = ledger.last_source_sequence + 1
+        missing_sequences = sorted(
+            s for s in range(first_expected, max(parked_sequences)) if s not in parked_sequences
+        )
+
     return {
         "active_publication_id": ledger.active_publication_id,
         "active_snapshot_id": ledger.active_snapshot_id,
@@ -1331,7 +1367,7 @@ def reconcile_event_stream(
         "activated": activated,
         "duplicates_ignored": duplicates,
         "parked": parked,
-        "missing_sequences": sorted(missing_sequences),
+        "missing_sequences": missing_sequences,
         "rejected": rejected,
     }
 

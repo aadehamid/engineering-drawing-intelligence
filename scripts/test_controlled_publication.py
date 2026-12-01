@@ -106,7 +106,7 @@ class ControlledPublicationM2Test(unittest.TestCase):
             a0["publication_id"],
             expected_base_publication_id=promoted["publication_id"],
             actor_role=cp.PUBLISHER_ROLE,
-            approval_ref="APP-RB-1",
+            rollback_authorization_ref="AUTH-RB-1",
             moc_ref="MOC-RB-1",
             reason="Defer R1 tie-in",
             now=T2,
@@ -141,25 +141,25 @@ class ControlledPublicationM2Test(unittest.TestCase):
         with self.assertRaises(cp.AuthorizationError):
             cp.reconcile_event_stream(ledger, [], actor_role=cp.REVIEWER_ROLE)
 
-        # Batch with gap (1 and 3 without 2) + malformed events must park 3, reject malformed without crashing.
+        # Batch with gap (1, 3, and 4 without 2) + malformed events must park 3 and 4, report missing=[2] only!
         gap_report = cp.reconcile_event_stream(
             ledger,
             [
                 {"event_id": "evt-1", "sequence": 1, "graph": r0, "now": T0, "engineering_decision": "approved", "approval_ref": "APP-1"},
                 {"event_id": "evt-1", "sequence": 1, "graph": r0, "now": T0, "engineering_decision": "approved", "approval_ref": "APP-1"},
                 {"event_id": "evt-3", "sequence": 3, "graph": r2, "now": T2, "engineering_decision": "approved", "approval_ref": "APP-3"},
-                {"event_id": "evt-bad-ts", "sequence": 4, "graph": r1, "now": "not-a-timestamp", "engineering_decision": "approved", "approval_ref": "APP-4"},
-                {"event_id": "evt-no-graph", "sequence": 5, "now": T3, "engineering_decision": "approved", "approval_ref": "APP-5"},
+                {"event_id": "evt-4-parked", "sequence": 4, "graph": r2, "now": T3, "engineering_decision": "approved", "approval_ref": "APP-4P"},
+                {"event_id": "evt-bad-ts", "sequence": 5, "graph": r1, "now": "not-a-timestamp", "engineering_decision": "approved", "approval_ref": "APP-4"},
+                {"event_id": "evt-no-graph", "sequence": 6, "now": T3, "engineering_decision": "approved", "approval_ref": "APP-5"},
                 {"event_id": "evt-bool-seq", "sequence": True, "graph": r1, "now": T3, "engineering_decision": "approved", "approval_ref": "APP-6"},
-                {"event_id": "evt-no-decision", "sequence": 6, "graph": r1, "now": T3},
+                {"event_id": "evt-no-decision", "sequence": 7, "graph": r1, "now": T3},
             ],
             actor_role=cp.PUBLISHER_ROLE,
         )
         self.assertEqual(gap_report["last_source_sequence"], 1)
         self.assertEqual(gap_report["active_snapshot_id"], gp.snapshot_id(r0))
         self.assertEqual(gap_report["duplicates_ignored"], ["evt-1"])
-        self.assertEqual(len(gap_report["parked"]), 1)
-        self.assertEqual(gap_report["parked"][0]["event_id"], "evt-3")
+        self.assertEqual([p["event_id"] for p in gap_report["parked"]], ["evt-3", "evt-4-parked"])
         self.assertEqual(gap_report["missing_sequences"], [2])
         self.assertEqual(len(gap_report["rejected"]), 4)
 
@@ -524,15 +524,16 @@ class ControlledPublicationM2Test(unittest.TestCase):
                 now=T1,
             )
 
-        # Roll back to R0; Q1 anchored to old pub_r0 MUST STAY STALE because rollback creates a NEW publication_id!
+        # Roll back to R0 (with an explicit cutover time); Q1 anchored to old pub_r0 MUST STAY STALE!
         pub_rb = ledger_a.rollback_to(
             pub_r0["publication_id"],
             expected_base_publication_id=pub_r1["publication_id"],
             actor_role=cp.PUBLISHER_ROLE,
-            approval_ref="APP-RB",
+            rollback_authorization_ref="AUTH-RB",
             moc_ref="MOC-RB",
             reason="Rollback R1 before rebase test",
             now=T2,
+            effective_from="2030-01-03T08:02:00+00:00",
         )
         self.assertNotEqual(pub_rb["publication_id"], pub_r0["publication_id"])
         with self.assertRaises(cp.StaleBaseError):
@@ -549,7 +550,7 @@ class ControlledPublicationM2Test(unittest.TestCase):
                 pub_rb["publication_id"],
                 expected_base_publication_id=pub_rb["publication_id"],
                 actor_role=cp.PUBLISHER_ROLE,
-                approval_ref="APP-RB2",
+                rollback_authorization_ref="AUTH-RB2",
                 moc_ref="MOC-RB2",
                 reason="No-op rollback must fail",
                 now=T2,
@@ -559,7 +560,7 @@ class ControlledPublicationM2Test(unittest.TestCase):
                 pub_r1["publication_id"],
                 expected_base_publication_id=pub_rb["publication_id"],
                 actor_role=cp.APPROVER_ROLE,
-                approval_ref="APP-RB3",
+                rollback_authorization_ref="AUTH-RB3",
                 moc_ref="MOC-RB3",
                 reason="Approver cannot activate rollback",
                 now=T2,
@@ -598,17 +599,90 @@ class ControlledPublicationM2Test(unittest.TestCase):
         self.assertEqual(ledger_a.get_active_publication()["node_count"], 15)
         self.assertEqual(pub_q1["snapshot_id"], q1["snapshot_id"])
 
+        # Later publication Q1 (eff=Jan 3 00:00) supersedes earlier rollback (eff=Jan 3 08:02) at Jan 4!
+        eff_jan4 = ledger_a.query_effective_as_of(
+            "2030-01-04T00:00:00+00:00", known_at="2030-01-05T12:00:00+00:00"
+        )
+        self.assertEqual(eff_jan4["publication_id"], pub_q1["publication_id"])
+
+        # Rolling back to unapproved drawing baseline pub_draw preserves engineering_decision='not_applicable'
+        # and effective_from, so stage_proposal STILL refuses it (LIONG-008:45 / proposed DEC-109)!
+        pub_rb_draw = ledger_a.rollback_to(
+            pub_draw["publication_id"],
+            expected_base_publication_id=pub_q1["publication_id"],
+            actor_role=cp.PUBLISHER_ROLE,
+            rollback_authorization_ref="AUTH-RB-DRAW",
+            moc_ref="MOC-RB-DRAW",
+            reason="Restore drawing-only baseline",
+            now=T3,
+        )
+        active_after_draw_rb = ledger_a.get_active_publication()
+        self.assertEqual(active_after_draw_rb["engineering_decision"], "not_applicable")
+        self.assertIsNone(active_after_draw_rb["approval_ref"])
+        self.assertEqual(active_after_draw_rb["effective_from"], "2029-12-31T00:00:00+00:00")
+        with self.assertRaisesRegex(cp.PublicationControlError, "DEC-109"):
+            ledger_a.stage_proposal(
+                r1,
+                proposal_id="PROP-ON-RB-DRAW",
+                expected_base_publication_id=pub_rb_draw["publication_id"],
+                proposer_role=cp.REVIEWER_ROLE,
+                moc_ref="MOC-BAD-RB",
+                now=T3,
+            )
+
         # History retains all prior entries including rolled-back R1 and rollback MOC/sequence!
         hist = ledger_a.history()
         rb_entries = [h for h in hist if h["action"] == "rollback"]
-        self.assertEqual(len(rb_entries), 1)
+        self.assertEqual(len(rb_entries), 2)
         self.assertEqual(rb_entries[0]["moc_ref"], "MOC-RB")
         self.assertIsInstance(rb_entries[0]["publication_sequence"], int)
         self.assertTrue(any(h.get("publication_id") == pub_r1["publication_id"] for h in hist))
 
+    def test_scn007_bitemporal_temporal_correction_c1_and_monotonic_timestamps(self):
+        r0 = self._slice_graph("R0")
+        r1 = self._slice_graph("R1")
+        r2 = self._slice_graph("R2")
+        ledger = cp.PublicationLedger(self.tmp / "scn007_ledger.json")
+
+        pub_r0 = ledger.activate_revision(
+            r0,
+            event_id="evt-s7-r0",
+            sequence=1,
+            expected_base_publication_id=None,
+            actor_role=cp.PUBLISHER_ROLE,
+            engineering_decision="approved",
+            approval_ref="APP-S7-R0",
+            now=T0,
+            effective_from="2030-01-01T00:00:00+00:00",
+        )
+        pub_r1 = ledger.activate_revision(
+            r1,
+            event_id="evt-s7-r1",
+            sequence=2,
+            expected_base_publication_id=pub_r0["publication_id"],
+            actor_role=cp.PUBLISHER_ROLE,
+            engineering_decision="approved",
+            approval_ref="APP-S7-R1",
+            moc_ref="MOC-1",
+            now=T1,
+            effective_from="2030-01-02T00:00:00+00:00",
+        )
+        pub_r2 = ledger.activate_revision(
+            r2,
+            event_id="evt-s7-r2",
+            sequence=3,
+            expected_base_publication_id=pub_r1["publication_id"],
+            actor_role=cp.PUBLISHER_ROLE,
+            engineering_decision="approved",
+            approval_ref="APP-S7-R2",
+            moc_ref="MOC-2",
+            now=T2,
+            effective_from="2030-01-03T00:00:00+00:00",
+        )
+
         # Back-dated history timestamp fails closed.
         with self.assertRaisesRegex(cp.PublicationControlError, "precedes"):
-            ledger_a.record_temporal_correction(
+            ledger.record_temporal_correction(
                 correction_id="C-EARLY",
                 target_publication_id=pub_r1["publication_id"],
                 new_effective_from="2030-01-01T12:00:00+00:00",
@@ -620,7 +694,7 @@ class ControlledPublicationM2Test(unittest.TestCase):
             )
 
         # SCN-007 temporal correction C1 (LIONG-006:122-124): recorded Jan 4, moves R1 effective start to Jan 1 12:00.
-        ledger_a.record_temporal_correction(
+        ledger.record_temporal_correction(
             correction_id="C1",
             target_publication_id=pub_r1["publication_id"],
             new_effective_from="2030-01-01T12:00:00+00:00",
@@ -630,16 +704,21 @@ class ControlledPublicationM2Test(unittest.TestCase):
             actor_role=cp.PUBLISHER_ROLE,
             now=T3,
         )
-        # Engineering time Jan 1 13:00 known on Jan 3 -> R0 (TK-102); known on Jan 5 -> R1 (TK-202); pinned R0 -> TK-102.
-        as_known_jan3 = ledger_a.query_effective_as_of(
+        # Engineering time Jan 1 13:00 known on Jan 3 -> R0 (TK-102); known on Jan 5 -> R1 (TK-202);
+        # Jan 4 known on Jan 5 -> R2 (15 nodes); pinned R0 -> TK-102.
+        as_known_jan3 = ledger.query_effective_as_of(
             "2030-01-01T13:00:00+00:00", known_at="2030-01-03T12:00:00+00:00"
         )
-        as_known_jan5 = ledger_a.query_effective_as_of(
+        as_known_jan5 = ledger.query_effective_as_of(
             "2030-01-01T13:00:00+00:00", known_at="2030-01-05T12:00:00+00:00"
         )
-        pinned_r0 = ledger_a.get_publication(pub_r0["publication_id"])
+        eff_jan4 = ledger.query_effective_as_of(
+            "2030-01-04T00:00:00+00:00", known_at="2030-01-05T12:00:00+00:00"
+        )
+        pinned_r0 = ledger.get_publication(pub_r0["publication_id"])
         self.assertEqual(as_known_jan3["publication_id"], pub_r0["publication_id"])
         self.assertEqual(as_known_jan5["publication_id"], pub_r1["publication_id"])
+        self.assertEqual(eff_jan4["publication_id"], pub_r2["publication_id"])
         e2_jan3 = [n["tag"] for n in as_known_jan3["graph"]["nodes"] if n.get("tag") in ("TK-102", "TK-202")]
         e2_jan5 = [n["tag"] for n in as_known_jan5["graph"]["nodes"] if n.get("tag") in ("TK-102", "TK-202")]
         e2_pin = [n["tag"] for n in pinned_r0["graph"]["nodes"] if n.get("tag") in ("TK-102", "TK-202")]
