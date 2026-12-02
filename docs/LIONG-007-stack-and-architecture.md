@@ -60,7 +60,7 @@ PPC reconciled its architecture baseline at commit `f3086f7862c2cfd75c29ed0c48ed
 - Slice 1 event transport uses NATS JetStream with a transactional outbox rather than Kafka and Debezium (`ADR-0046`).
 - Formal semantics moved from a standing Apache Jena/Fuseki server to Git Turtle validated by `pyshacl` and projected to Neo4j Community (`ADR-0044`).
 - Workflow state runs on PostgreSQL with no Cloudflare D1 (`ADR-0055`).
-- PPC integrates `aadehamid/engineering-drawing-intelligence` (renamed from `Engineering_Drawing_to_Graph` on 2026-11-26) through a commit-pinned provisional adapter (`ADR-0042`) and plans to export a coherent Refinery A equipment and topology dataset via `WorldExportBundle` in `WP-8B` (`ADR-0053`). From PPC's perspective, earlier synthetic fixtures are classified as `LEGACY_PRE_WORLD_MODEL`.
+- As of 2026-11-26, PPC integrated `aadehamid/engineering-drawing-intelligence` (renamed from `Engineering_Drawing_to_Graph` on 2026-11-26) through a commit-pinned provisional adapter (`ADR-0042`), planned to export a coherent Refinery A equipment and topology dataset via `WorldExportBundle` in `WP-8B` (`ADR-0053`), and classified earlier synthetic fixtures as `LEGACY_PRE_WORLD_MODEL`. See the 2026-12-02 update below for EDI's promoted `APPROVED_UPSTREAM_RELEASE` status and two-bucket R2 layout.
 
 LIONG remains independent of PPC, and this update adds no runtime dependency or automatic component approval.
 
