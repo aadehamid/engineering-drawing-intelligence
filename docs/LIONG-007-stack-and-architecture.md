@@ -66,7 +66,7 @@ LIONG remains independent of PPC, and this update adds no runtime dependency or 
 
 ### 2026-12-02 PPC canonical world-model and structured-dexpi-v1.0.0 alignment
 
-Four developments supersede the provisional adapter and `WP-8B` planning statements in the 2026-11-26 note above [REF-TECH-001c]:
+Four developments supersede the provisional adapter status and `WP-8B` planning statements in the 2026-11-26 note above [REF-TECH-001c]:
 
 - Five-repository ecosystem alignment (`EPM -> PPC -> {ICE, EDI, ECE}`): `enterprise-performance-model` (`EPM`) owns the company-agnostic downstream refining ontology (`ds-business-process/1.0`, pending upstream release), `pearland-petroleum-corporation` (`PPC`) owns the single canonical synthetic Refinery A enterprise world model (and will specialize `EPM`'s ontology once released), and `EDI` remains an enterprise-agnostic engine with `PPC` as its realistic downstream integration testbed.
 - Approved `structured-dexpi-v1.0.0` adoption and live M2 verification: `PPC` adopted this repository's approved `structured-dexpi-v1.0.0` contract release (`DEC-090`, promoting its `ADR-0042` EDI adapter from `PROVISIONAL_COMMIT_PIN` to `APPROVED_UPSTREAM_RELEASE`) and verified M2 controlled publication (`scripts/controlled_publication.py`) live against `PPC` `CFG-0`.
