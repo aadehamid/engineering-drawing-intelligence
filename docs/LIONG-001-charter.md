@@ -94,8 +94,7 @@ registered in
 `EPM` retains semantic authority over KPI and performance meaning with
 generalized downstream process ontology `ds-business-process/1.0`
 (`PENDING_UPSTREAM_RELEASE`), and `PPC` instantiates synthetic Refinery A
-operations as the single canonical synthetic enterprise world model, using
-operational bucket `pearland-petroleum-corp` (including prefix
+operations, using operational bucket `pearland-petroleum-corp` (including prefix
 `exports/world_bundle/observable/`) and restricted hidden-truth bucket
 `pearland-petroleum-hidden` (`ADR-0057`). `PPC` adopted this repository's
 approved `structured-dexpi-v1.0.0` contract release (`DEC-090`, promoting its

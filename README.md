@@ -43,8 +43,7 @@ Across the five-repository downstream ecosystem (`enterprise-performance-model`,
 KPI and performance meaning with generalized downstream process ontology
 `ds-business-process/1.0` (`PENDING_UPSTREAM_RELEASE`), and
 `aadehamid/pearland-petroleum-corporation` (`PPC`) instantiates synthetic
-Refinery A operations as the single canonical synthetic enterprise world model
-(registered in
+Refinery A operations (registered in
 [REF-PPC-001](docs/LIONG-REF-001-reference-register.md#ref-ppc-001-ppc-documentation-reference)).
 `EDI` remains an enterprise-agnostic engine with no hardcoded `PPC` data or
 runtime dependency on `PPC`; `PPC` serves as a downstream integration consumer.
