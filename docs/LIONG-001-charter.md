@@ -98,10 +98,11 @@ canonical synthetic enterprise world model (Refinery A, publishing
 `pearland-petroleum-corp` while isolating hidden world truth in
 `pearland-petroleum-hidden` under `ADR-0057`, and specializing `EPM`'s ontology
 once released). `PPC` adopted this repository's approved
-`structured-dexpi-v1.0.0` contract release (`DEC-090`, replacing its earlier
-provisional `ADR-0042` adapter) and verified M2 controlled publication live
-against `CFG-0`. LIONG remains independent for its own milestones and
-standalone local regression fixtures (`R0` and `W-SP`).
+`structured-dexpi-v1.0.0` contract release (`DEC-090`, promoting its `ADR-0042`
+EDI adapter from `PROVISIONAL_COMMIT_PIN` to `APPROVED_UPSTREAM_RELEASE`) and
+verified M2 controlled publication live against `CFG-0`. LIONG remains
+independent for its own milestones and standalone local regression fixtures
+(`R0` and `W-SP`).
 
 The initial scope excludes P&ID authoring, live facility integration, operational control,
 valve-operating procedures, declarations that equipment is safe to isolate,

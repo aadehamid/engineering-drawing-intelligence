@@ -48,10 +48,10 @@ will specialize `EPM`'s ontology once released; registered in
 `EDI` remains an enterprise-agnostic engine with no hardcoded `PPC` data or
 runtime dependency on `PPC`; `PPC` serves as its realistic downstream
 integration testbed. `PPC` adopted this repository's approved
-`structured-dexpi-v1.0.0` contract release (`DEC-090`, replacing its earlier
-provisional `ADR-0042` adapter), verified this repository's M2 controlled
-publication runtime live against Refinery A `CFG-0`, separated Cloudflare R2
-storage into observable (`pearland-petroleum-corp`) and hidden-truth
+`structured-dexpi-v1.0.0` contract release (`DEC-090`, promoting its `ADR-0042`
+EDI adapter from `PROVISIONAL_COMMIT_PIN` to `APPROVED_UPSTREAM_RELEASE`),
+verified this repository's M2 controlled publication runtime live against
+Refinery A `CFG-0`, separated Cloudflare R2 storage into observable (`pearland-petroleum-corp`) and hidden-truth
 (`pearland-petroleum-hidden`) buckets (`ADR-0057`), and publishes coherent
 `WorldExportBundle` v1/v2 `observable/` equipment and topology manifests (with
 flat-drawing extraction deferred beyond `PPC` `R6` per `ADR-0077` `D-17` and
