@@ -86,17 +86,22 @@ PPC is a reference for documentation and design patterns. LIONG has no automatic
 dependency on PPC or its upstream EPM/ECE repositories. Its commercial models,
 financial policies, provider arrangements, and model choices are not inherited.
 
-In the broader five-repository downstream ecosystem reconciled on 2026-11-26
-(`aadehamid/pearland-petroleum-corporation`, baseline reconciliation at
-`f3086f7862c2cfd75c29ed0c48ed5ead4f513d1f` and renamed sister-repository links
-in PPC PR #12 at `ebc226f7da52c1a34b32af2ac2acea16b88d5183`, covering
-`ADR-0040`, `ADR-0041`, `ADR-0042`, and `ADR-0053`; registered in
+In the broader five-repository downstream ecosystem aligned on 2026-12-02
+(`enterprise-performance-model`, `pearland-petroleum-corporation`,
+`industrial-context-engineering`, `engineering-drawing-intelligence`, and
+`enterprise-context-engineering`; registered in
 [REF-PPC-001](LIONG-REF-001-reference-register.md#ref-ppc-001-ppc-documentation-reference)),
-PPC owns the single canonical enterprise world model (Refinery A v1) and plans
-to publish an `observable/` `WorldExportBundle` equipment and topology manifest
-in `WP-8B` while keeping hidden world truth under `evaluation/hidden/`. PPC
-consumes this repository's contracts via a commit-pinned provisional adapter.
-LIONG remains independent for its own milestones and local fixtures.
+`EPM` owns the company-agnostic downstream refining ontology
+(`ds-business-process/1.0`, pending upstream release) and `PPC` owns the single
+canonical synthetic enterprise world model (Refinery A, publishing
+`WorldExportBundle` v1/v2 `observable/` equipment and topology manifests to
+`pearland-petroleum-corp` while isolating hidden world truth in
+`pearland-petroleum-hidden` under `ADR-0057`, and specializing `EPM`'s ontology
+once released). `PPC` adopted this repository's approved
+`structured-dexpi-v1.0.0` contract release (`DEC-090`, replacing its earlier
+provisional `ADR-0042` adapter) and verified M2 controlled publication live
+against `CFG-0`. LIONG remains independent for its own milestones and
+standalone local regression fixtures (`R0` and `W-SP`).
 
 The initial scope excludes P&ID authoring, live facility integration, operational control,
 valve-operating procedures, declarations that equipment is safe to isolate,
