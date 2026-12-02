@@ -37,26 +37,34 @@ and PostgreSQL workflow state; see
 [LIONG-007](docs/LIONG-007-stack-and-architecture.md#2026-11-26-ppc-baseline-update).
 
 Across the five-repository downstream ecosystem (`enterprise-performance-model`,
-`enterprise-context-engineering`, `industrial-context-engineering`,
-`engineering-drawing-intelligence`, and `pearland-petroleum-corporation`),
-`aadehamid/pearland-petroleum-corporation` owns the single canonical enterprise
-world model (Refinery A v1; architecture reconciled on 2026-11-26 at commit
-`f3086f7862c2cfd75c29ed0c48ed5ead4f513d1f`, with renamed sister-repository links
-landed in PPC PR #12 at `ebc226f7da52c1a34b32af2ac2acea16b88d5183`, covering
-`ADR-0040`, `ADR-0041`, `ADR-0042`, and `ADR-0053`; registered in
+`pearland-petroleum-corporation`, `industrial-context-engineering`,
+`engineering-drawing-intelligence`, and `enterprise-context-engineering`),
+`aadehamid/enterprise-performance-model` (`EPM`) retains semantic authority over
+KPI and performance meaning with generalized downstream process ontology
+`ds-business-process/1.0` (`PENDING_UPSTREAM_RELEASE`), and
+`aadehamid/pearland-petroleum-corporation` (`PPC`) instantiates synthetic
+Refinery A operations (registered in
 [REF-PPC-001](docs/LIONG-REF-001-reference-register.md#ref-ppc-001-ppc-documentation-reference)).
-PPC integrates this repository's structured DEXPI and graph contracts through a
-commit-pinned provisional adapter (`ADR-0042`), isolates hidden world truth
-under `evaluation/hidden/`, and plans to publish Refinery A's coherent
-`observable/` equipment and topology manifest via `WorldExportBundle` in `WP-8B`
-(`ADR-0053`). LIONG's local fixtures (`R0.yaml` and `W-SP.yaml`) remain this
-repository's standalone regression worlds and are classified by PPC as
-`LEGACY_PRE_WORLD_MODEL`.
+`EDI` remains an enterprise-agnostic engine with no hardcoded `PPC` data or
+runtime dependency on `PPC`; `PPC` serves as a downstream integration consumer.
+`PPC` adopted this repository's approved `structured-dexpi-v1.0.0` contract
+release (`DEC-090`, promoting its `ADR-0042` EDI adapter from
+`PROVISIONAL_COMMIT_PIN` to `APPROVED_UPSTREAM_RELEASE`), verified this
+repository's M2 controlled publication runtime live against Refinery A `CFG-0`,
+separated Cloudflare R2 storage into an operational bucket
+(`pearland-petroleum-corp`, which includes `exports/world_bundle/observable/`)
+and a restricted hidden-truth bucket (`pearland-petroleum-hidden`, `ADR-0057`),
+and scoped `R6` to a tagged structured-DEXPI release while deferring
+flat-drawing PDF/CAD extraction (`GAP-005`) beyond `R6` (`ADR-0077` `D-17`).
+LIONG's local fixtures (`R0.yaml` and `W-SP.yaml`) remain this repository's
+standalone regression worlds for fast isolated testing.
 
-This repository contains documentation and documentation-checking utilities, not
-a working engineering pipeline. Public-source research and a PPC stack assessment
-are recorded in the package. Dataset admission, DEXPI interoperability, component locks
-and deployment are implementation gates;
+This repository contains the documentation package, documentation-checking
+utilities, and the implemented structured-DEXPI (M1/M1b) and M2 controlled
+publication pipelines (`scripts/run_slice.py`, `scripts/controlled_publication.py`,
+and `schemas/structured-dexpi-release-manifest.json`). Flat-drawing P&ID
+extraction, dataset admission for public drawings, component locks, and hosted
+deployment remain implementation gates;
 [the decision register](docs/LIONG-REG-001-decisions.md#open-questions-and-package-level-gates) holds each one's state.
 
 Cloudflare services and Databricks Free Edition are permitted exceptions to the

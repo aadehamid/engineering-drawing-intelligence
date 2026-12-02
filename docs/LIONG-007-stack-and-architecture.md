@@ -60,9 +60,20 @@ PPC reconciled its architecture baseline at commit `f3086f7862c2cfd75c29ed0c48ed
 - Slice 1 event transport uses NATS JetStream with a transactional outbox rather than Kafka and Debezium (`ADR-0046`).
 - Formal semantics moved from a standing Apache Jena/Fuseki server to Git Turtle validated by `pyshacl` and projected to Neo4j Community (`ADR-0044`).
 - Workflow state runs on PostgreSQL with no Cloudflare D1 (`ADR-0055`).
-- PPC integrates `aadehamid/engineering-drawing-intelligence` (renamed from `Engineering_Drawing_to_Graph` on 2026-11-26) through a commit-pinned provisional adapter (`ADR-0042`) and plans to export a coherent Refinery A equipment and topology dataset via `WorldExportBundle` in `WP-8B` (`ADR-0053`). From PPC's perspective, earlier synthetic fixtures are classified as `LEGACY_PRE_WORLD_MODEL`.
+- As of 2026-11-26, PPC integrated `aadehamid/engineering-drawing-intelligence` (renamed from `Engineering_Drawing_to_Graph` on 2026-11-26) through a commit-pinned provisional adapter (`ADR-0042`), planned to export a coherent Refinery A equipment and topology dataset via `WorldExportBundle` in `WP-8B` (`ADR-0053`), and classified earlier synthetic fixtures as `LEGACY_PRE_WORLD_MODEL`. See the 2026-12-02 update below for EDI's promoted `APPROVED_UPSTREAM_RELEASE` status and two-bucket R2 layout.
 
 LIONG remains independent of PPC, and this update adds no runtime dependency or automatic component approval.
+
+### 2026-12-02 PPC canonical world-model and structured-dexpi-v1.0.0 alignment
+
+Four developments update the 2026-11-26 note above for EDI and PPC [REF-TECH-001c]:
+
+- Five-repository ecosystem boundary: `enterprise-performance-model` (`EPM`) retains semantic authority over KPI and performance meaning with generalized downstream process ontology `ds-business-process/1.0` (`PENDING_UPSTREAM_RELEASE`), `pearland-petroleum-corporation` (`PPC`) instantiates synthetic Refinery A operations, and `EDI` remains an enterprise-agnostic engine with no runtime dependency on `PPC`.
+- Approved `structured-dexpi-v1.0.0` adoption and live M2 verification: `PPC` adopted this repository's approved `structured-dexpi-v1.0.0` contract release (`DEC-090`, promoting its `ADR-0042` EDI adapter from `PROVISIONAL_COMMIT_PIN` to `APPROVED_UPSTREAM_RELEASE`) and verified M2 controlled publication (`scripts/controlled_publication.py`) live against `PPC` `CFG-0`.
+- Two-bucket R2 isolation (`ADR-0057`): `PPC` separates Cloudflare R2 into an operational bucket (`pearland-petroleum-corp`, which includes `raw/`, `delta/`, `cache/`, `manifests/`, and `exports/world_bundle/observable/`) and a restricted hidden-truth bucket (`pearland-petroleum-hidden`); `ADR-0077` references `evaluations/world_export_bundle_v1.py` and `evaluations/world_export_bundle_v2.py`.
+- `R6` structured-DEXPI gate and Unit `5A` reference alignment: `PPC` `ADR-0077` (`D-17`) scopes EDI's `R6` gate to a tagged structured-DEXPI release while deferring flat-drawing PDF/CAD extraction (`GAP-005`) beyond `R6`, and `ADR-0079` aligns the public repository `tar-twin-frozen-worklist-demo` to PPC Unit `5A` (Diesel Hydrotreater) equipment tags, P&ID sheet numbers, and the Refinery A design basis.
+
+LIONG remains independent of PPC; `R0` and `W-SP` remain standalone regression fixtures, and this alignment adds no runtime dependency on PPC.
 
 PPC proposes a broad synthetic enterprise, including commercial applications, lakehouse analytics, formal semantics, an operational graph, and agents. LIONG needs a narrower engineering information product. Reuse below means a documented pattern or responsibility, not a working PPC component or permission to copy unverified source.
 

@@ -86,17 +86,23 @@ PPC is a reference for documentation and design patterns. LIONG has no automatic
 dependency on PPC or its upstream EPM/ECE repositories. Its commercial models,
 financial policies, provider arrangements, and model choices are not inherited.
 
-In the broader five-repository downstream ecosystem reconciled on 2026-11-26
-(`aadehamid/pearland-petroleum-corporation`, baseline reconciliation at
-`f3086f7862c2cfd75c29ed0c48ed5ead4f513d1f` and renamed sister-repository links
-in PPC PR #12 at `ebc226f7da52c1a34b32af2ac2acea16b88d5183`, covering
-`ADR-0040`, `ADR-0041`, `ADR-0042`, and `ADR-0053`; registered in
+In the broader five-repository downstream ecosystem (`enterprise-performance-model`,
+`pearland-petroleum-corporation`, `industrial-context-engineering`,
+`engineering-drawing-intelligence`, and `enterprise-context-engineering`;
+registered in
 [REF-PPC-001](LIONG-REF-001-reference-register.md#ref-ppc-001-ppc-documentation-reference)),
-PPC owns the single canonical enterprise world model (Refinery A v1) and plans
-to publish an `observable/` `WorldExportBundle` equipment and topology manifest
-in `WP-8B` while keeping hidden world truth under `evaluation/hidden/`. PPC
-consumes this repository's contracts via a commit-pinned provisional adapter.
-LIONG remains independent for its own milestones and local fixtures.
+`EPM` retains semantic authority over KPI and performance meaning with
+generalized downstream process ontology `ds-business-process/1.0`
+(`PENDING_UPSTREAM_RELEASE`), and `PPC` instantiates synthetic Refinery A
+operations, using operational bucket `pearland-petroleum-corp` (including prefix
+`exports/world_bundle/observable/`) and restricted hidden-truth bucket
+`pearland-petroleum-hidden` (`ADR-0057`). `PPC` adopted this repository's
+approved `structured-dexpi-v1.0.0` contract release (`DEC-090`, promoting its
+`ADR-0042` EDI adapter from `PROVISIONAL_COMMIT_PIN` to
+`APPROVED_UPSTREAM_RELEASE`), verified M2 controlled publication live against
+`CFG-0`, and deferred flat-drawing PDF/CAD extraction (`GAP-005`) beyond `R6`
+(`ADR-0077` `D-17`). LIONG remains independent for its own milestones and
+standalone local regression fixtures (`R0` and `W-SP`).
 
 The initial scope excludes P&ID authoring, live facility integration, operational control,
 valve-operating procedures, declarations that equipment is safe to isolate,
