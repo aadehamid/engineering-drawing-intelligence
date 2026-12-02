@@ -39,25 +39,26 @@ and PostgreSQL workflow state; see
 Across the five-repository downstream ecosystem (`enterprise-performance-model`,
 `pearland-petroleum-corporation`, `industrial-context-engineering`,
 `engineering-drawing-intelligence`, and `enterprise-context-engineering`),
-`aadehamid/enterprise-performance-model` (`EPM`) owns the company-agnostic
-downstream refining ontology (`ds-business-process/1.0`, pending upstream
-release), and `aadehamid/pearland-petroleum-corporation` (`PPC`) owns the
-single canonical synthetic downstream enterprise world model (Refinery A, and
-will specialize `EPM`'s ontology once released; registered in
+`aadehamid/enterprise-performance-model` (`EPM`) retains semantic authority over
+KPI and performance meaning with generalized downstream process ontology
+`ds-business-process/1.0` (`PENDING_UPSTREAM_RELEASE`), and
+`aadehamid/pearland-petroleum-corporation` (`PPC`) instantiates synthetic
+Refinery A operations as the single canonical synthetic enterprise world model
+(registered in
 [REF-PPC-001](docs/LIONG-REF-001-reference-register.md#ref-ppc-001-ppc-documentation-reference)).
 `EDI` remains an enterprise-agnostic engine with no hardcoded `PPC` data or
-runtime dependency on `PPC`; `PPC` serves as its realistic downstream
-integration testbed. `PPC` adopted this repository's approved
-`structured-dexpi-v1.0.0` contract release (`DEC-090`, promoting its `ADR-0042`
-EDI adapter from `PROVISIONAL_COMMIT_PIN` to `APPROVED_UPSTREAM_RELEASE`),
-verified this repository's M2 controlled publication runtime live against
-Refinery A `CFG-0`, separated Cloudflare R2 storage into observable (`pearland-petroleum-corp`) and hidden-truth
-(`pearland-petroleum-hidden`) buckets (`ADR-0057`), and publishes coherent
-`WorldExportBundle` v1/v2 `observable/` equipment and topology manifests (with
-flat-drawing extraction deferred beyond `PPC` `R6` per `ADR-0077` `D-17` and
-Unit `5A` turnaround topology aligned via `ADR-0079`). LIONG's local fixtures
-(`R0.yaml` and `W-SP.yaml`) remain this repository's standalone regression
-worlds for fast isolated testing.
+runtime dependency on `PPC`; `PPC` serves as a downstream integration consumer.
+`PPC` adopted this repository's approved `structured-dexpi-v1.0.0` contract
+release (`DEC-090`, promoting its `ADR-0042` EDI adapter from
+`PROVISIONAL_COMMIT_PIN` to `APPROVED_UPSTREAM_RELEASE`), verified this
+repository's M2 controlled publication runtime live against Refinery A `CFG-0`,
+separated Cloudflare R2 storage into an operational bucket
+(`pearland-petroleum-corp`, which includes `exports/world_bundle/observable/`)
+and a restricted hidden-truth bucket (`pearland-petroleum-hidden`, `ADR-0057`),
+and scoped `R6` to a tagged structured-DEXPI release while deferring
+flat-drawing PDF/CAD extraction (`GAP-005`) beyond `R6` (`ADR-0077` `D-17`).
+LIONG's local fixtures (`R0.yaml` and `W-SP.yaml`) remain this repository's
+standalone regression worlds for fast isolated testing.
 
 This repository contains the documentation package, documentation-checking
 utilities, and the implemented structured-DEXPI (M1/M1b) and M2 controlled

@@ -66,12 +66,12 @@ LIONG remains independent of PPC, and this update adds no runtime dependency or 
 
 ### 2026-12-02 PPC canonical world-model and structured-dexpi-v1.0.0 alignment
 
-Four developments supersede the provisional adapter status and `WP-8B` planning statements in the 2026-11-26 note above [REF-TECH-001c]:
+Four developments update the 2026-11-26 note above for EDI and PPC [REF-TECH-001c]:
 
-- Five-repository ecosystem alignment (`EPM -> PPC -> {ICE, EDI, ECE}`): `enterprise-performance-model` (`EPM`) owns the company-agnostic downstream refining ontology (`ds-business-process/1.0`, pending upstream release), `pearland-petroleum-corporation` (`PPC`) owns the single canonical synthetic Refinery A enterprise world model (and will specialize `EPM`'s ontology once released), and `EDI` remains an enterprise-agnostic engine with `PPC` as its realistic downstream integration testbed.
+- Five-repository ecosystem boundary: `enterprise-performance-model` (`EPM`) retains semantic authority over KPI and performance meaning with generalized downstream process ontology `ds-business-process/1.0` (`PENDING_UPSTREAM_RELEASE`), `pearland-petroleum-corporation` (`PPC`) instantiates synthetic Refinery A operations as the single canonical synthetic enterprise world model, and `EDI` remains an enterprise-agnostic engine with no runtime dependency on `PPC`.
 - Approved `structured-dexpi-v1.0.0` adoption and live M2 verification: `PPC` adopted this repository's approved `structured-dexpi-v1.0.0` contract release (`DEC-090`, promoting its `ADR-0042` EDI adapter from `PROVISIONAL_COMMIT_PIN` to `APPROVED_UPSTREAM_RELEASE`) and verified M2 controlled publication (`scripts/controlled_publication.py`) live against `PPC` `CFG-0`.
-- Two-bucket R2 isolation and published `WorldExportBundle`: `PPC` separated Cloudflare R2 into operational observable (`pearland-petroleum-corp`) and restricted hidden-truth (`pearland-petroleum-hidden`) buckets (`ADR-0057`) and publishes coherent Refinery A `WorldExportBundle` v1/v2 `observable/` equipment and topology manifests.
-- Turnaround alignment and flat-drawing scope: `PPC` `ADR-0077` (`D-17`) scopes `R6` integration to the structured-DEXPI path while deferring flat-drawing P&ID extraction (`GAP-005`) beyond `R6`, and `ADR-0079` aligns Unit `5A` turnaround topology with the structured engineering model.
+- Two-bucket R2 isolation (`ADR-0057`): `PPC` separates Cloudflare R2 into an operational bucket (`pearland-petroleum-corp`, which includes `raw/`, `delta/`, `cache/`, `manifests/`, and `exports/world_bundle/observable/`) and a restricted hidden-truth bucket (`pearland-petroleum-hidden`); `ADR-0077` references `evaluations/world_export_bundle_v1.py` and `evaluations/world_export_bundle_v2.py`.
+- `R6` structured-DEXPI gate and Unit `5A` reference alignment: `PPC` `ADR-0077` (`D-17`) scopes EDI's `R6` gate to a tagged structured-DEXPI release while deferring flat-drawing PDF/CAD extraction (`GAP-005`) beyond `R6`, and `ADR-0079` aligns the public repository `tar-twin-frozen-worklist-demo` to PPC Unit `5A` (Diesel Hydrotreater) equipment tags, P&ID sheet numbers, and the Refinery A design basis.
 
 LIONG remains independent of PPC; `R0` and `W-SP` remain standalone regression fixtures, and this alignment adds no runtime dependency on PPC.
 

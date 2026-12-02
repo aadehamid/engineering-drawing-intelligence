@@ -86,23 +86,24 @@ PPC is a reference for documentation and design patterns. LIONG has no automatic
 dependency on PPC or its upstream EPM/ECE repositories. Its commercial models,
 financial policies, provider arrangements, and model choices are not inherited.
 
-In the broader five-repository downstream ecosystem aligned on 2026-12-02
-(`enterprise-performance-model`, `pearland-petroleum-corporation`,
-`industrial-context-engineering`, `engineering-drawing-intelligence`, and
-`enterprise-context-engineering`; registered in
+In the broader five-repository downstream ecosystem (`enterprise-performance-model`,
+`pearland-petroleum-corporation`, `industrial-context-engineering`,
+`engineering-drawing-intelligence`, and `enterprise-context-engineering`;
+registered in
 [REF-PPC-001](LIONG-REF-001-reference-register.md#ref-ppc-001-ppc-documentation-reference)),
-`EPM` owns the company-agnostic downstream refining ontology
-(`ds-business-process/1.0`, pending upstream release) and `PPC` owns the single
-canonical synthetic enterprise world model (Refinery A, publishing
-`WorldExportBundle` v1/v2 `observable/` equipment and topology manifests to
-`pearland-petroleum-corp` while isolating hidden world truth in
-`pearland-petroleum-hidden` under `ADR-0057`, and specializing `EPM`'s ontology
-once released). `PPC` adopted this repository's approved
-`structured-dexpi-v1.0.0` contract release (`DEC-090`, promoting its `ADR-0042`
-EDI adapter from `PROVISIONAL_COMMIT_PIN` to `APPROVED_UPSTREAM_RELEASE`) and
-verified M2 controlled publication live against `CFG-0`. LIONG remains
-independent for its own milestones and standalone local regression fixtures
-(`R0` and `W-SP`).
+`EPM` retains semantic authority over KPI and performance meaning with
+generalized downstream process ontology `ds-business-process/1.0`
+(`PENDING_UPSTREAM_RELEASE`), and `PPC` instantiates synthetic Refinery A
+operations as the single canonical synthetic enterprise world model, using
+operational bucket `pearland-petroleum-corp` (including prefix
+`exports/world_bundle/observable/`) and restricted hidden-truth bucket
+`pearland-petroleum-hidden` (`ADR-0057`). `PPC` adopted this repository's
+approved `structured-dexpi-v1.0.0` contract release (`DEC-090`, promoting its
+`ADR-0042` EDI adapter from `PROVISIONAL_COMMIT_PIN` to
+`APPROVED_UPSTREAM_RELEASE`), verified M2 controlled publication live against
+`CFG-0`, and deferred flat-drawing PDF/CAD extraction (`GAP-005`) beyond `R6`
+(`ADR-0077` `D-17`). LIONG remains independent for its own milestones and
+standalone local regression fixtures (`R0` and `W-SP`).
 
 The initial scope excludes P&ID authoring, live facility integration, operational control,
 valve-operating procedures, declarations that equipment is safe to isolate,
