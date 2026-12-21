@@ -31,6 +31,14 @@ services CI configures; run it locally the same way with `dagger -m ci call
 project`. It fails if any check changes a
 tracked file, an untracked file that is not gitignored, the index, or git status.
 
+Where a bug is costly and ordinary tests rarely reach the failing case, use
+`pstack`'s optional formal-verification workflow skills
+(`create-formal-verification-skill`, `maintain-formal-verification-skill`, and
+`statechart` when TLA+/TLC or Lean 4 is used) alongside this repository's
+existing verification stack. Follow `way-of-working` (`references/guardrails.md`,
+"Formal verification skills (pstack, optional)"). `pstack` is optional and
+workstation-installed; hosts without it keep running `scripts/check.sh`.
+
 The review archive in `docs/releases/` contains the root baseline files, every
 `docs/*.md` and `docs/decisions/*.md` file, the three scripts, `pyproject.toml` and
 `uv.lock`. A change to any
