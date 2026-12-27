@@ -2,6 +2,7 @@
 
 Status: Decided
 Date: 2026-12-26
+Amended: 2026-12-27, the older public transcripts are deleted (see the amendment at the end)
 
 ## Context
 
@@ -28,6 +29,7 @@ folder Git reads here, so new commits got no transcript.
 
 The 17 public transcripts stay where they are. Copies are in the private
 repository. Removing the public ones needs a separate decision.
+(Amended 2026-12-27: the owner decided to delete them. See the amendment below.)
 
 ## Alternatives considered
 
@@ -78,3 +80,29 @@ The owner answered:
   `PRIVATE` on 2026-12-26.
 - `git ls-remote` showed the 17 transcripts in the private repository on the
   same day, with the author's address replaced by the GitHub no-reply address.
+
+## Amendment 2026-12-27: the older public transcripts are deleted
+
+The 17 older transcripts are no longer in this public repository. The private
+repository holds each one. This replaces the statement above that they stay.
+
+The agent asked:
+
+> Do you want me to permanently delete the 57 older public transcripts from
+> GitHub in enterprise-people-graph, engineering-drawing-intelligence and
+> enterprise-context-engineering, after checking once more that each one is in
+> aadehamid/entire-transcripts?
+
+The owner answered on 2026-12-27:
+
+> Yes please delete after moving the transript
+
+Evidence:
+
+- Before the deletion, a fresh download of both repositories compared files,
+  dates and messages. For 12 of the 17 the private copy was the same. For the
+  other 5 it held the public version in its history, and a newer version after
+  it.
+- Afterwards `git ls-remote` listed no `refs/entire/` ref in this repository.
+- GitHub still returned the old commits by their exact IDs on that day. Copies
+  that other people made are not affected.
