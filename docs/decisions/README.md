@@ -85,6 +85,7 @@ state; a register row links here when its decision has a record.
 | [DEC-088](DEC-088-plm-rdl-mapping-experiment.md) | A bounded PLM-RDL equipment mapping experiment precedes any vocabulary reuse | Decided | 2026-11-08 |
 | [DEC-089](DEC-089-registered-candidates-posture.md) | The registered ontology candidates stay references, and the PageIndex demo is bounded to the synthetic fixtures | Decided | 2026-11-08 |
 | [DEC-090](DEC-090-structured-dexpi-contract-release.md) | Publish a versioned structured-DEXPI contract release manifest pinned by SHA-256 | Decided | 2026-11-30 |
+| [DEC-091](DEC-091-entire-private-transcripts.md) | Entire records agent sessions here again, and their transcripts go to a private repository | Decided | 2026-12-26 |
 
 ## Record format
 

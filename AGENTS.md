@@ -58,6 +58,14 @@ release convention (not read from git tags by the script), bump `CONTRACT_RELEAS
 in `scripts/contract_manifest.py` before regenerating if a tag for the current value
 has already been published.
 
+Git starts Entire's hooks in `scripts/hooks`, and Entire's `pre-push` starts the
+check in `scripts/hooks/pre-push.pre-entire`. Change only that last file: Entire
+replaces its own hooks whole. Session transcripts go to the private repository
+`aadehamid/entire-transcripts`, which the tracked `.entire/settings.json` names
+([DEC-091](docs/decisions/DEC-091-entire-private-transcripts.md)). If another
+account owns `origin` or the remote you push to, first run `entire configure
+--local --checkpoint-remote github:aadehamid/entire-transcripts`.
+
 ## Review
 
 Reviewers apply [REVIEW_STANDARDS.md](REVIEW_STANDARDS.md) to every pull request,
