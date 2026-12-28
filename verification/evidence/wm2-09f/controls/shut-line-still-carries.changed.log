@@ -1,0 +1,17 @@
+control: shut-line-still-carries
+stage: changed
+test: ConnectionTest.test_shutting_one_line_leaves_the_other_place_supplied
+exit: 1
+F
+======================================================================
+FAIL: test_shutting_one_line_leaves_the_other_place_supplied (__main__.ConnectionTest.test_shutting_one_line_leaves_the_other_place_supplied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 162, in test_shutting_one_line_leaves_the_other_place_supplied
+    self.assertEqual(world.fed_by("T-1", closed=["LINE-A"]), {"D-3"})
+AssertionError: frozenset({'D-1', 'D-3'}) != {'D-3'}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

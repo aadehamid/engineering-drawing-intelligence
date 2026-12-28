@@ -1,0 +1,9 @@
+control: places-coupled-through-their-tank
+stage: restored
+test: ConnectionTest.test_two_places_that_share_a_tank_are_not_connected_to_each_other
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

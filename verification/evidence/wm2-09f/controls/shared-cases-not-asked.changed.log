@@ -1,0 +1,18 @@
+control: shared-cases-not-asked
+stage: changed
+test: OpenTest.test_a_bundle_with_a_case_that_this_reader_fails_is_refused
+exit: 1
+F
+======================================================================
+FAIL: test_a_bundle_with_a_case_that_this_reader_fails_is_refused (__main__.OpenTest.test_a_bundle_with_a_case_that_this_reader_fails_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 147, in test_a_bundle_with_a_case_that_this_reader_fails_is_refused
+    with self.assertRaisesRegex(Refused, "shared case"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

@@ -1,0 +1,63 @@
+control: forbidden-word-accepted
+stage: changed
+test: OpenTest.test_a_forbidden_word_is_refused
+exit: 1
+FFFFFF
+======================================================================
+FAIL: test_a_forbidden_word_is_refused (__main__.OpenTest.test_a_forbidden_word_is_refused) [pearland-petroleum-hidden]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 124, in test_a_forbidden_word_is_refused
+    with self.subTest(word), self.assertRaises(Refused):
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+======================================================================
+FAIL: test_a_forbidden_word_is_refused (__main__.OpenTest.test_a_forbidden_word_is_refused) [r2-hidden]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 124, in test_a_forbidden_word_is_refused
+    with self.subTest(word), self.assertRaises(Refused):
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+======================================================================
+FAIL: test_a_forbidden_word_is_refused (__main__.OpenTest.test_a_forbidden_word_is_refused) [evaluation/hidden]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 124, in test_a_forbidden_word_is_refused
+    with self.subTest(word), self.assertRaises(Refused):
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+======================================================================
+FAIL: test_a_forbidden_word_is_refused (__main__.OpenTest.test_a_forbidden_word_is_refused) [hidden_evaluation_ledger]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 124, in test_a_forbidden_word_is_refused
+    with self.subTest(word), self.assertRaises(Refused):
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+======================================================================
+FAIL: test_a_forbidden_word_is_refused (__main__.OpenTest.test_a_forbidden_word_is_refused) [hidden_truth]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 124, in test_a_forbidden_word_is_refused
+    with self.subTest(word), self.assertRaises(Refused):
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+======================================================================
+FAIL: test_a_forbidden_word_is_refused (__main__.OpenTest.test_a_forbidden_word_is_refused) [secret_vp_counterparty]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 124, in test_a_forbidden_word_is_refused
+    with self.subTest(word), self.assertRaises(Refused):
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.019s
+
+FAILED (failures=6)

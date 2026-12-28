@@ -1,0 +1,9 @@
+control: changed-byte-accepted
+stage: restored
+test: OpenTest.test_one_changed_byte_is_refused
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

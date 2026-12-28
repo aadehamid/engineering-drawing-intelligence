@@ -1,0 +1,9 @@
+control: shut-line-still-carries
+stage: restored
+test: ConnectionTest.test_shutting_one_line_leaves_the_other_place_supplied
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

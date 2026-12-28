@@ -1,0 +1,166 @@
+{
+ "format": "verification-results/1",
+ "runs": {
+  "WM2-PROJ-06/reader-tests": {
+   "revision": "37f9299cb202594e2d5003f8e9e4b77ea5b9a78c",
+   "fingerprint": "64a4f6c6f932f0cbb015264c025e92c0dc24043f00bbb3c7271f240f02c608d8",
+   "outcome": "TESTED",
+   "detail": "Exit 0. 28 tests ran and passed.",
+   "execution": {
+    "tool": "Python unittest",
+    "version": "jsonschema 4.23.0, referencing 0.37.0",
+    "runtime": "CPython 3.12.13",
+    "configuration": "uv run --quiet --locked python scripts/test_world_topology.py -v",
+    "command": "uv run --quiet --locked python scripts/test_world_topology.py -v",
+    "fresh": true,
+    "artifacts": [
+     {
+      "path": "logs/reader-tests.log",
+      "sha256": "a1f43a86b0bb0156cd59b883adb018959b1e2e2e6b42008302e8e08bdc321dfe"
+     }
+    ]
+   },
+   "control": {
+    "fault": "The reader compares only the length of a file, and no longer its SHA-256.",
+    "detected": true,
+    "restored": true,
+    "failure": {
+     "path": "controls/changed-byte-accepted.changed.log",
+     "sha256": "2bc2581437dae1f9315683e0dbc13ebd411f6dc5b7a55a27ebf52e9a858e0bc7"
+    },
+    "rerun": {
+     "path": "controls/changed-byte-accepted.restored.log",
+     "sha256": "04d69568914a507dda556199cdf737985935f0ee7d88b8b82af2f7912c06fd65"
+    }
+   }
+  },
+  "WM2-PROJ-06/negative-controls": {
+   "revision": "37f9299cb202594e2d5003f8e9e4b77ea5b9a78c",
+   "fingerprint": "47d21d15e7e2ee0e989c3764800304ca425d21cb0406fffa8a90fb533addfceb",
+   "outcome": "TESTED",
+   "detail": "Exit 0. 11 of 11 changes were noticed, and each test passed again after the change was undone. The folder controls holds both logs of each control.",
+   "execution": {
+    "tool": "scripts/world_topology_controls.py",
+    "version": "the committed revision of the script, with jsonschema 4.23.0, referencing 0.37.0",
+    "runtime": "CPython 3.12.13",
+    "configuration": "uv run --quiet --locked python scripts/world_topology_controls.py --logs <folder>",
+    "command": "uv run --quiet --locked python scripts/world_topology_controls.py --logs <logs>/controls",
+    "fresh": true,
+    "artifacts": [
+     {
+      "path": "logs/negative-controls.log",
+      "sha256": "20a684aaeee2f9382a7ca9eaa0887a41776283d98fc373a21bfb634df27ea91c"
+     },
+     {
+      "path": "controls/added-file-accepted.changed.log",
+      "sha256": "12f2da4d8302a0633eaa504670264984b610247c952b76f2c43aa9e55607cc44"
+     },
+     {
+      "path": "controls/added-file-accepted.restored.log",
+      "sha256": "ae1a105924348ee61bcc65998d9959c934db8a02a4df93209f5f058e84acf51b"
+     },
+     {
+      "path": "controls/changed-byte-accepted.changed.log",
+      "sha256": "2bc2581437dae1f9315683e0dbc13ebd411f6dc5b7a55a27ebf52e9a858e0bc7"
+     },
+     {
+      "path": "controls/changed-byte-accepted.restored.log",
+      "sha256": "04d69568914a507dda556199cdf737985935f0ee7d88b8b82af2f7912c06fd65"
+     },
+     {
+      "path": "controls/forbidden-word-accepted.changed.log",
+      "sha256": "553e21a83feb4196b7903cd39ddba1fbe7589b747a3eab52374805e23823df89"
+     },
+     {
+      "path": "controls/forbidden-word-accepted.restored.log",
+      "sha256": "3b1911fef24408228996b6c2294ba530276986258d0bffd9e76c085586d2d55d"
+     },
+     {
+      "path": "controls/kept-back-months-opened.changed.log",
+      "sha256": "675866ab37f8e63d4fc3408fe1d1756be4a5e72727a7dd3a280b5d1f09fa5074"
+     },
+     {
+      "path": "controls/kept-back-months-opened.restored.log",
+      "sha256": "c60a692c7ab6c003307dd6b93fd64c312c02e4d5a04a610fa3d5cb08ca9efbb6"
+     },
+     {
+      "path": "controls/line-to-another-place.changed.log",
+      "sha256": "ac724ef8e4d2a30bd6d49ebb57e118202711bd7717ad2cef833bfdadab5dc881"
+     },
+     {
+      "path": "controls/line-to-another-place.restored.log",
+      "sha256": "aae1feaef5536c673f997e8dff08d94c04c91f608cc803ce9ca885d9a88e6433"
+     },
+     {
+      "path": "controls/lost-line-not-noticed-by-its-customer.changed.log",
+      "sha256": "02d3315d4776fd6a137ae97de324c758414e3ba6b05a62e1ca4b66442b62a18d"
+     },
+     {
+      "path": "controls/lost-line-not-noticed-by-its-customer.restored.log",
+      "sha256": "40623b76af714b600dd0568f42eb188e4466f25d160cdc161404e4c6efad2922"
+     },
+     {
+      "path": "controls/lost-line-not-noticed-by-its-tank.changed.log",
+      "sha256": "332afe36c2fdae5a4ded435df1d499076ded749bdcc34adb9bb46028ed85cfe5"
+     },
+     {
+      "path": "controls/lost-line-not-noticed-by-its-tank.restored.log",
+      "sha256": "a978ddb17da721682b4ec099a0e8c18d7a4687d3dd058c568383c350e0a5b59b"
+     },
+     {
+      "path": "controls/missing-file-accepted.changed.log",
+      "sha256": "6fd1fb7192817a1aab2d4437ca57d99f0ff4ab27ba688cd289e8299cd4db7b65"
+     },
+     {
+      "path": "controls/missing-file-accepted.restored.log",
+      "sha256": "2bd570f87c941163a5e291c7c7a0beb8ea77a6e21badbb69ca43d47dc6a405c4"
+     },
+     {
+      "path": "controls/places-coupled-through-their-tank.changed.log",
+      "sha256": "4d1eb5d926b3ea4274b1e28b4efef41eeadbf9c0e686429fd8c55da64de8d08f"
+     },
+     {
+      "path": "controls/places-coupled-through-their-tank.restored.log",
+      "sha256": "4f25527f7dcd0cbf43a0703ae44650875b01b862bb68227f502f59bca4d38001"
+     },
+     {
+      "path": "controls/shared-cases-not-asked.changed.log",
+      "sha256": "6158cffce9e266f8301c81e1a601f2297a2247c16685193aab6a9476da1884ed"
+     },
+     {
+      "path": "controls/shared-cases-not-asked.restored.log",
+      "sha256": "ae3f325095688d97be161ea5078d47d9681ce47f86055d67b7b356897e198786"
+     },
+     {
+      "path": "controls/shut-line-still-carries.changed.log",
+      "sha256": "b0f3277ec5641000a03b2b893702e5b24a1f19044e302a5c5b58d9810161cbcf"
+     },
+     {
+      "path": "controls/shut-line-still-carries.restored.log",
+      "sha256": "1d62a185482a2b40e55c0e2f80b1faf2e331d3db0655ab07f6b27bfd18d23166"
+     }
+    ]
+   }
+  },
+  "WM2-PROJ-06/trial-bundle": {
+   "revision": "37f9299cb202594e2d5003f8e9e4b77ea5b9a78c",
+   "fingerprint": "e936014341d72776c9e9e0924206133bf14134be3990f5bef8035017f39744c3",
+   "outcome": "TESTED",
+   "detail": "Exit 0. It checks every file and shared case and that the topology agrees with itself.",
+   "execution": {
+    "tool": "python scripts/world_topology.py",
+    "version": "jsonschema 4.23.0, referencing 0.37.0",
+    "runtime": "CPython 3.12.13",
+    "configuration": "uv run --quiet --locked python scripts/world_topology.py <bundle> --sha256 <digest of its manifest> --check-only",
+    "command": "uv run --quiet --locked python scripts/world_topology.py <bundle> --sha256 7faf62388fc2a4e86cad9bd36b3283bddc500153e35956b438048655b8ccf698 --check-only",
+    "fresh": true,
+    "artifacts": [
+     {
+      "path": "logs/trial-bundle.log",
+      "sha256": "3a85e0f400f8d144dedfd321dafe6123bf112e55d679879bdda8d46a6a478db1"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+control: kept-back-months-opened
+stage: restored
+test: OpenTest.test_every_shared_case_is_answered_as_the_publisher_wrote_it
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
