@@ -53,6 +53,10 @@ def _named(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def _among(value: Any, names: Collection[str]) -> bool:
+    return isinstance(value, str) and value in names
+
+
 def topology_problems(held: Any) -> list[str]:
     """Say where a topology slice is incomplete or disagrees with itself. An empty list means it is sound."""
     if not isinstance(held, dict) or any(not isinstance(held.get(part), list) for part in PARTS):
@@ -81,11 +85,11 @@ def topology_problems(held: Any) -> list[str]:
         elif lines.keys() & {line["source"], line["destination"]}:
             problems.append(f"{name}: a line cannot start or end at a line")
     for pump in held["pumps"]:
-        if pump.get("line_id") not in lines:
+        if not _among(pump.get("line_id"), lines):
             problems.append(f"{pump['id']}: its line {pump.get('line_id')} is not there")
     for volume in held["control_volumes"]:
         name, tank, listed = volume["id"], volume.get("tank_id"), volume.get("outflow_line_ids")
-        if tank not in tanks:
+        if not _among(tank, tanks):
             problems.append(f"{name}: its tank {tank} is not there")
         if not isinstance(listed, list) or not all(_named(line) for line in listed):
             problems.append(f"{name}: it names no lines")
@@ -95,9 +99,9 @@ def topology_problems(held: Any) -> list[str]:
             problems.append(f"{name}: it names the lines {sorted(listed)}, and {leaving} leave {tank}")
     for customer in held["spur_customers"]:
         name, line, terminal = (customer.get(key) for key in ("customer_id", "line_id", "terminal_id"))
-        if terminal not in terminals:
+        if not _among(terminal, terminals):
             problems.append(f"{name}: its terminal {terminal} is not there")
-        if line not in lines:
+        if not _among(line, lines):
             problems.append(f"{name}: its line {line} is not there")
         elif lines[line].get("destination") != terminal:
             problems.append(f"{name}: its line {line} does not end at {terminal}")

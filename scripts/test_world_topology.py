@@ -232,6 +232,12 @@ class LostPartTest(unittest.TestCase):
         for held in (None, [], without, {**topology(), "tanks": {}}, {**topology(), "tanks": ["T-1"]}):
             with self.subTest(repr(held)[:40]), self.assertRaises(Refused):
                 Topology(held)
+        for part, name in (("pumps", "line_id"), ("control_volumes", "tank_id"), ("spur_customers", "line_id"), ("spur_customers", "terminal_id")):
+            for wrong in (["T-1"], {}, None):
+                held = topology()
+                held[part][0][name] = wrong
+                with self.subTest(part=part, name=name, wrong=wrong), self.assertRaisesRegex(Refused, "is not there"):
+                    Topology(held)
 
 
 class LockfileTest(unittest.TestCase):

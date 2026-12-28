@@ -12,7 +12,7 @@
      "version": "jsonschema 4.23.0, referencing 0.37.0",
      "runtime": "CPython 3.12.13",
      "configuration": "uv run --quiet --locked python scripts/test_world_topology.py -v",
-     "scope": "27 test functions on bundles that the tests write themselves, with each kind of damage, and all 95 shared cases against PPC's expected answers.",
+     "scope": "28 test functions on bundles that the tests write themselves, with each kind of damage, and all 95 shared cases against PPC's expected answers.",
      "assumptions": [
       "The bundles in the tests are made up and small.",
       "PPC's coding agent wrote the expected answers of the shared cases. No person has checked them yet."
@@ -81,8 +81,8 @@
      "tool": "python scripts/world_topology.py",
      "version": "jsonschema 4.23.0, referencing 0.37.0",
      "runtime": "CPython 3.12.13",
-     "configuration": "uv run --quiet --locked python scripts/world_topology.py <bundle> --sha256 <digest of its manifest>",
-     "scope": "One bundle that PPC built from its generated development and validation data. The command opens it with this reader and prints what it read. The log gives counts and leaves out the names.",
+     "configuration": "uv run --quiet --locked python scripts/world_topology.py <bundle> --sha256 <digest of its manifest> --check-only",
+     "scope": "One bundle that PPC built from its generated development and validation data. With --check-only the command prints that it accepted the bundle and nothing of what the bundle holds. It checks every file and shared case and that the topology agrees with itself.",
      "assumptions": [
       "The bundle was built for this trial and lies on the author's machine. PPC has not released it, so nobody else can repeat this run.",
       "The lockfile pins no bundle. A released bundle needs a run of its own."
