@@ -1,5 +1,5 @@
 check: WM2-PROJ-06/reader-tests
-revision: 37f9299cb202594e2d5003f8e9e4b77ea5b9a78c
+revision: 9dd518baf8acb5f54b5270b69ba2e2727a26562f
 command: uv run --quiet --locked python scripts/test_world_topology.py -v
 exit code: 0
 --- stdout ---
@@ -35,7 +35,7 @@ test_one_changed_byte_is_refused (__main__.OpenTest.test_one_changed_byte_is_ref
 test_the_months_that_are_kept_back_are_refused (__main__.OpenTest.test_the_months_that_are_kept_back_are_refused) ... ok
 
 ----------------------------------------------------------------------
-Ran 28 tests in 0.050s
+Ran 28 tests in 0.061s
 
 OK
 

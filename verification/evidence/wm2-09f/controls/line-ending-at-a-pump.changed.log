@@ -1,0 +1,29 @@
+control: line-ending-at-a-pump
+stage: changed
+test: LostPartTest.test_each_wrong_entry_is_named
+exit: 1
+FF
+======================================================================
+FAIL: test_each_wrong_entry_is_named (__main__.LostPartTest.test_each_wrong_entry_is_named) [at a pump or a control volume]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 234, in test_each_wrong_entry_is_named
+    self.refused(held, words)
+  File "<copy>/scripts/test_world_topology.py", line 185, in refused
+    self.assertTrue(any(words in problem for problem in problems), (words, problems))
+AssertionError: False is not true : ('at a pump or a control volume', [])
+
+======================================================================
+FAIL: test_each_wrong_entry_is_named (__main__.LostPartTest.test_each_wrong_entry_is_named) [at a pump or a control volume]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 234, in test_each_wrong_entry_is_named
+    self.refused(held, words)
+  File "<copy>/scripts/test_world_topology.py", line 185, in refused
+    self.assertTrue(any(words in problem for problem in problems), (words, problems))
+AssertionError: False is not true : ('at a pump or a control volume', [])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=2)

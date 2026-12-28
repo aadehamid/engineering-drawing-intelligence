@@ -1,5 +1,5 @@
 check: WM2-PROJ-06/trial-bundle
-revision: 37f9299cb202594e2d5003f8e9e4b77ea5b9a78c
+revision: 9dd518baf8acb5f54b5270b69ba2e2727a26562f
 command: uv run --quiet --locked python scripts/world_topology.py <bundle> --sha256 7faf62388fc2a4e86cad9bd36b3283bddc500153e35956b438048655b8ccf698 --check-only
 exit code: 0
 --- stdout ---

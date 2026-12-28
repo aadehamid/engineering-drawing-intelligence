@@ -4,6 +4,6 @@ test: OpenTest.test_a_forbidden_word_is_refused
 exit: 0
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.014s
+Ran 1 test in 0.013s
 
 OK

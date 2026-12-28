@@ -4,6 +4,6 @@ test: OpenTest.test_a_missing_file_is_refused
 exit: 0
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.004s
+Ran 1 test in 0.005s
 
 OK

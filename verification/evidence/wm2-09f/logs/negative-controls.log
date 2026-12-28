@@ -1,5 +1,5 @@
 check: WM2-PROJ-06/negative-controls
-revision: 37f9299cb202594e2d5003f8e9e4b77ea5b9a78c
+revision: 9dd518baf8acb5f54b5270b69ba2e2727a26562f
 command: uv run --quiet --locked python scripts/world_topology_controls.py --logs <logs>/controls
 exit code: 0
 --- stdout ---
@@ -13,8 +13,10 @@ lost-line-not-noticed-by-its-tank: noticed, and passes again
 lost-line-not-noticed-by-its-customer: noticed, and passes again
 line-to-another-place: noticed, and passes again
 places-coupled-through-their-tank: noticed, and passes again
+line-ending-at-a-pump: noticed, and passes again
+customer-without-a-name: noticed, and passes again
 shut-line-still-carries: noticed, and passes again
-11 of 11 noticed
+13 of 13 noticed
 
 --- stderr ---
 
