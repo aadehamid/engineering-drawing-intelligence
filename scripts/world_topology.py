@@ -154,12 +154,16 @@ def main(arguments: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check a world bundle and print its connections.")
     parser.add_argument("folder", type=Path)
     parser.add_argument("--sha256", help="the digest of the manifest, to try a bundle that is not pinned")
+    parser.add_argument("--check-only", action="store_true", help="print only that the bundle was accepted, for a log that others may read")
     given = parser.parse_args(arguments)
     try:
         topology = open_topology(given.folder, given.sha256)
     except (consumer.BundleRefused, OSError) as error:
         print(f"refused: {error}", file=sys.stderr)
         return 1
+    if given.check_only:
+        print("accepted: every file and shared case was checked, and the topology agrees with itself")
+        return 0
     shown = {
         "lines": {name: list(ends) for name, ends in sorted(topology.lines.items())},
         "ends_not_listed": sorted(topology.ends_not_listed),

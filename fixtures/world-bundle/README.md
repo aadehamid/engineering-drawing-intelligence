@@ -19,7 +19,7 @@ No bundle has been released yet, so the lockfile pins none and the script opens 
    uv run python scripts/world_topology.py FOLDER --sha256 DIGEST
    ```
 
-   The script refuses a bundle with a missing, an added or a changed file, a forbidden word, or months that are kept back for evaluation. It also refuses a topology that does not agree with itself, for example when a customer names a line that is not there.
+   The script refuses a bundle with a missing, an added or a changed file, a forbidden word, or months that are kept back for evaluation. It also refuses a topology that does not agree with itself, for example when a customer names a line that is not there. With `--check-only` it prints only that it accepted the bundle.
 4. Read the printed lines. `ends_not_listed` names the places that only a line mentions, such as process units. A misspelled place would show up there too.
 5. Write the version, both digests and a note into `lock.json`, and copy the bundle's `conformance/parity_vectors.json` here.
 6. Run `scripts/check.sh`.

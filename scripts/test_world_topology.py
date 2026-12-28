@@ -277,6 +277,12 @@ class CommandTest(BundleCase):
         self.assertEqual((code, shown["lines"][SPUR]), (0, ["T-1", "D-3"]))
         self.assertEqual((shown["ends_not_listed"], shown["terminals_without_a_line"]), (["UNIT-9"], ["D-2"]))
 
+    def test_the_command_can_keep_the_names_to_itself(self) -> None:
+        code, out, _ = self.run_command("--sha256", self.publish(), "--check-only")
+        self.assertEqual((code, out), (0, "accepted: every file and shared case was checked, and the topology agrees with itself\n"))
+        code, out, _ = self.run_command("--sha256", "0" * 64, "--check-only")
+        self.assertEqual((code, out), (1, ""))
+
     def test_the_command_says_why_it_refuses(self) -> None:
         self.publish()
         code, out, err = self.run_command("--sha256", "0" * 64)
