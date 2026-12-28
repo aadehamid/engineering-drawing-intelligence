@@ -12,7 +12,7 @@
      "version": "jsonschema 4.23.0, referencing 0.37.0",
      "runtime": "CPython 3.12.13",
      "configuration": "uv run --quiet --locked python scripts/test_world_topology.py -v",
-     "scope": "27 test functions on bundles that the tests write themselves, with each kind of damage, and all 78 shared cases against PPC's expected answers.",
+     "scope": "27 test functions on bundles that the tests write themselves, with each kind of damage, and all 95 shared cases against PPC's expected answers.",
      "assumptions": [
       "The bundles in the tests are made up and small.",
       "PPC's coding agent wrote the expected answers of the shared cases. No person has checked them yet."
