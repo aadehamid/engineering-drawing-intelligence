@@ -20,6 +20,8 @@
      "control_required": true,
      "inputs": {
       "implementation": [
+       "scripts/check_docs.py",
+       "scripts/liong_facts.py",
        "scripts/world_bundle_consumer.py",
        "scripts/world_topology.py"
       ],
@@ -53,6 +55,8 @@
      "control_required": false,
      "inputs": {
       "implementation": [
+       "scripts/check_docs.py",
+       "scripts/liong_facts.py",
        "scripts/world_bundle_consumer.py",
        "scripts/world_topology.py"
       ],
@@ -86,10 +90,14 @@
      "control_required": false,
      "inputs": {
       "implementation": [
+       "scripts/check_docs.py",
+       "scripts/liong_facts.py",
        "scripts/world_bundle_consumer.py",
        "scripts/world_topology.py"
       ],
-      "harness": [],
+      "harness": [
+       "scripts/world_topology.py"
+      ],
       "requirements": [
        "fixtures/world-bundle/README.md"
       ],
