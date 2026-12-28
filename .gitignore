@@ -32,7 +32,9 @@ __pycache__/
 .venv/
 
 # Entire state and generated agent integrations
-/.entire/
+/.entire/*
+!/.entire/.gitignore
+!/.entire/settings.json
 /.claude/
 /.codex/
 /.cursor/

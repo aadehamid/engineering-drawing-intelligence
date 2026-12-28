@@ -104,6 +104,7 @@ Later provider, independence, role, and drafting confirmations are recorded here
 | DEC-088 | A bounded PLM-RDL equipment mapping experiment precedes any vocabulary reuse | Owner answered: "I like your recommendations. let us act on them." | [record](decisions/DEC-088-plm-rdl-mapping-experiment.md) |
 | DEC-089 | The registered ontology candidates stay references, and the PageIndex demo is bounded to the synthetic fixtures | Owner answered: "I like your recommendations. let us act on them." | [record](decisions/DEC-089-registered-candidates-posture.md) |
 | DEC-090 | Publish a versioned structured-DEXPI contract release manifest pinned by SHA-256 | Owner answered: "approved" | [record](decisions/DEC-090-structured-dexpi-contract-release.md) |
+| DEC-091 | Entire records agent sessions here again, and their transcripts go to a private repository | Owner answered: "lets do it" and "yes go ahead" | [record](decisions/DEC-091-entire-private-transcripts.md) |
 
 ## Decisions made under delegation
 
