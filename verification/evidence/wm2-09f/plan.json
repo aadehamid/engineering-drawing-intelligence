@@ -82,7 +82,7 @@
      "version": "jsonschema 4.23.0, referencing 0.37.0",
      "runtime": "CPython 3.12.13",
      "configuration": "uv run --quiet --locked python scripts/world_topology.py <bundle> --sha256 <digest of its manifest>",
-     "scope": "One bundle that PPC built from its generated development and validation data. The command opens it with this reader and prints what it read.",
+     "scope": "One bundle that PPC built from its generated development and validation data. The command opens it with this reader and prints what it read. The log gives counts and leaves out the names.",
      "assumptions": [
       "The bundle was built for this trial and lies on the author's machine. PPC has not released it, so nobody else can repeat this run.",
       "The lockfile pins no bundle. A released bundle needs a run of its own."
