@@ -134,7 +134,7 @@ Ontology alignment must not manufacture connectivity, resolve ambiguous asset ma
 
 REF-PPC-001 is pinned to `01027a84be5d453cbb4e2ea091e4884729918b15`. Its implementation directories contain `.gitkeep` placeholders. The inspected PPC-019 labels its ontology recommendations as proposed, with no adoption asserted.
 
-Proposal: reuse the practices of separating source claims from project decisions, limiting ontology scope, and recording unresolved compatibility questions. Do not import PPC's EPM/ECE authority structure, runtime stack, or enterprise scope into LIONG. No PPC prose or licensed implementation is copied here. No repository license was found in the inspected pinned tree, so copying PPC material remains a rights gate.
+Proposal: reuse the practices of separating source claims from project decisions, limiting ontology scope, and recording unresolved compatibility questions. Do not import PPC's EPM/ECE authority structure, runtime stack, or enterprise scope into LIONG. No PPC prose is copied here. Two PPC files are copied without a change for the bundle reader of issue 65: `scripts/world_bundle_consumer.py` and `fixtures/world-bundle/parity_vectors.json`. The same owner holds both repositories. No other PPC implementation is copied. No repository license was found in the inspected pinned tree, so copying other PPC material remains a rights gate.
 
 ## 7. Handoffs and open decisions
 

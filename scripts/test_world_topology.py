@@ -154,6 +154,7 @@ class ConnectionTest(unittest.TestCase):
 
     def test_two_places_that_share_a_tank_are_not_connected_to_each_other(self) -> None:
         world = Topology(self.held)
+        self.assertNotIn("D-3", world.fed_by("D-1"))
         self.assertEqual(world.fed_by("T-1"), {"D-1", "D-3"})
         self.assertEqual((world.fed_by("D-1"), world.fed_by("D-3")), (frozenset(), frozenset()))
 
@@ -212,6 +213,12 @@ class LostPartTest(unittest.TestCase):
             ("leave T-1", entry("transfer_lines", 2, source="T-1")),
             ("ends where it starts", entry("transfer_lines", 2, destination="T-2")),
             ("start or end at a line", entry("transfer_lines", 2, destination="LINE-A")),
+            ("at a pump or a control volume", entry("transfer_lines", 2, destination=topology()["pumps"][0]["id"])),
+            ("at a pump or a control volume", entry("transfer_lines", 2, source=topology()["control_volumes"][0]["id"])),
+            ("a row has no customer_id", entry("spur_customers", 0, customer_id=None)),
+            ("a row has no customer_id", entry("spur_customers", 0, customer_id=" ")),
+            ("a row has no customer_id", entry("spur_customers", 0, customer_id=[])),
+            ("T-1 is the id of a part of the plant", entry("spur_customers", 0, customer_id="T-1")),
             ("a source and a destination", entry("transfer_lines", 2, destination=None)),
             ("a source and a destination", entry("transfer_lines", 2, source=" ")),
             ("LINE-A is there twice", entry("transfer_lines", 1, id="LINE-A")),

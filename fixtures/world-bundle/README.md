@@ -7,7 +7,7 @@
 | `lock.json` | The version and manifest digest of the accepted bundle, and the digest of `scripts/world_bundle_consumer.py` |
 | `parity_vectors.json` | The publisher's shared cases with their expected answers, copied without a change |
 
-No bundle has been released yet, so the lockfile pins none and the script opens nothing without a digest.
+No bundle has been released yet, so the lockfile pins none and the script opens nothing without a digest. Nothing else in this repository uses the script yet.
 
 ## Take a new bundle
 

@@ -13,7 +13,7 @@ volume or a customer that names a line which is not there means that a line was 
 world_bundle_consumer.py is a verbatim copy of the file that the publisher gives to its readers.
 Do not edit it: take a new copy with a new bundle.
 
-Usage: world_topology.py FOLDER [--sha256 DIGEST]
+Usage: world_topology.py FOLDER [--sha256 DIGEST] [--check-only]
 The digest comes from the lockfile. Pass one only to try a new bundle before it is pinned.
 """
 from __future__ import annotations
@@ -77,6 +77,8 @@ def topology_problems(held: Any) -> list[str]:
         return problems
     tanks, terminals = ({row["id"] for row in held[part]} for part in ("tanks", "terminals"))
     lines = {row["id"]: row for row in held["transfer_lines"]}
+    # A pump sits on a line and a control volume lies around a tank. Neither is a place.
+    inner = {row["id"] for part in ("pumps", "control_volumes") for row in held[part]}
     for name, line in lines.items():
         if not _named(line.get("source")) or not _named(line.get("destination")):
             problems.append(f"{name}: a line needs a source and a destination")
@@ -84,6 +86,8 @@ def topology_problems(held: Any) -> list[str]:
             problems.append(f"{name}: the line ends where it starts")
         elif lines.keys() & {line["source"], line["destination"]}:
             problems.append(f"{name}: a line cannot start or end at a line")
+        elif inner & {line["source"], line["destination"]}:
+            problems.append(f"{name}: a line cannot start or end at a pump or a control volume")
     for pump in held["pumps"]:
         if not _among(pump.get("line_id"), lines):
             problems.append(f"{pump['id']}: its line {pump.get('line_id')} is not there")
@@ -99,6 +103,10 @@ def topology_problems(held: Any) -> list[str]:
             problems.append(f"{name}: it names the lines {sorted(listed)}, and {leaving} leave {tank}")
     for customer in held["spur_customers"]:
         name, line, terminal = (customer.get(key) for key in ("customer_id", "line_id", "terminal_id"))
+        if not _named(name):
+            problems.append("spur_customers: a row has no customer_id")
+        elif name in seen:
+            problems.append(f"spur_customers: {name} is the id of a part of the plant")
         if not _among(terminal, terminals):
             problems.append(f"{name}: its terminal {terminal} is not there")
         if not _among(line, lines):

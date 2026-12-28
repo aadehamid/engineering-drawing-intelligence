@@ -59,9 +59,9 @@ flat-drawing PDF/CAD extraction (`GAP-005`) beyond `R6` (`ADR-0077` `D-17`).
 LIONG's local fixtures (`R0.yaml` and `W-SP.yaml`) remain this repository's
 standalone regression worlds for fast isolated testing.
 `scripts/world_topology.py` reads the tank, line and terminal connections of a pinned
-bundle that a synthetic world publishes. `PPC` has not released a bundle of version 2,
-so `fixtures/world-bundle/lock.json` pins none. The steps to pin one are in
-`fixtures/world-bundle/README.md`.
+bundle that a synthetic world publishes. `PPC` has not released a bundle of its World
+Model v2, so `fixtures/world-bundle/lock.json` pins none. Nothing else in this repository
+uses the script yet. The steps to pin a bundle are in `fixtures/world-bundle/README.md`.
 
 This repository contains the documentation package, documentation-checking
 utilities, and the implemented structured-DEXPI (M1/M1b) and M2 controlled
