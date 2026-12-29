@@ -1,0 +1,19 @@
+control: lost-line-not-noticed-by-its-customer
+stage: changed
+test: LostPartTest.test_a_lost_line_is_noticed_from_each_part_that_names_it
+exit: 1
+F
+======================================================================
+FAIL: test_a_lost_line_is_noticed_from_each_part_that_names_it (__main__.LostPartTest.test_a_lost_line_is_noticed_from_each_part_that_names_it) [spur_customers]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 199, in test_a_lost_line_is_noticed_from_each_part_that_names_it
+    self.refused(held, words)
+  File "<copy>/scripts/test_world_topology.py", line 185, in refused
+    self.assertTrue(any(words in problem for problem in problems), (words, problems))
+AssertionError: False is not true : ('line LINE-B is not there', [])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

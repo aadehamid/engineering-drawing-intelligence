@@ -1,0 +1,18 @@
+control: missing-file-accepted
+stage: changed
+test: OpenTest.test_a_missing_file_is_refused
+exit: 1
+F
+======================================================================
+FAIL: test_a_missing_file_is_refused (__main__.OpenTest.test_a_missing_file_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 106, in test_a_missing_file_is_refused
+    with self.assertRaisesRegex(Refused, "not_read_here"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)

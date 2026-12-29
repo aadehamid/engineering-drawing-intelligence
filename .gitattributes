@@ -1,0 +1,2 @@
+scripts/world_bundle_consumer.py -text
+fixtures/world-bundle/parity_vectors.json -text

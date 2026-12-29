@@ -1,0 +1,17 @@
+control: places-coupled-through-their-tank
+stage: changed
+test: ConnectionTest.test_two_places_that_share_a_tank_are_not_connected_to_each_other
+exit: 1
+F
+======================================================================
+FAIL: test_two_places_that_share_a_tank_are_not_connected_to_each_other (__main__.ConnectionTest.test_two_places_that_share_a_tank_are_not_connected_to_each_other)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 157, in test_two_places_that_share_a_tank_are_not_connected_to_each_other
+    self.assertNotIn("D-3", world.fed_by("D-1"))
+AssertionError: 'D-3' unexpectedly found in frozenset({'D-3', 'D-1', 'T-1'})
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

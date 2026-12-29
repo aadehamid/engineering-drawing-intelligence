@@ -1,0 +1,9 @@
+control: added-file-accepted
+stage: restored
+test: OpenTest.test_an_added_file_is_refused
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

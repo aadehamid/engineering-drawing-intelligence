@@ -39,3 +39,5 @@ uv run --locked python scripts/test_dexpi_validate.py
 uv run --locked python scripts/test_compare_answer_key.py
 uv run --locked python scripts/test_run_slice.py
 uv run --locked python scripts/test_controlled_publication.py
+uv run --locked python scripts/test_world_topology.py
+uv run --locked python scripts/world_topology_controls.py

@@ -1,0 +1,18 @@
+control: added-file-accepted
+stage: changed
+test: OpenTest.test_an_added_file_is_refused
+exit: 1
+F
+======================================================================
+FAIL: test_an_added_file_is_refused (__main__.OpenTest.test_an_added_file_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 112, in test_an_added_file_is_refused
+    with self.assertRaisesRegex(Refused, "added.json"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)

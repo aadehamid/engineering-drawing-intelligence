@@ -1,0 +1,19 @@
+control: line-to-another-place
+stage: changed
+test: LostPartTest.test_each_wrong_entry_is_named
+exit: 1
+F
+======================================================================
+FAIL: test_each_wrong_entry_is_named (__main__.LostPartTest.test_each_wrong_entry_is_named) [does not end at D-3]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 234, in test_each_wrong_entry_is_named
+    self.refused(held, words)
+  File "<copy>/scripts/test_world_topology.py", line 185, in refused
+    self.assertTrue(any(words in problem for problem in problems), (words, problems))
+AssertionError: False is not true : ('does not end at D-3', [])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

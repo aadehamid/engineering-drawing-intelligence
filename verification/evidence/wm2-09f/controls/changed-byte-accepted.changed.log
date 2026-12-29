@@ -1,0 +1,18 @@
+control: changed-byte-accepted
+stage: changed
+test: OpenTest.test_one_changed_byte_is_refused
+exit: 1
+F
+======================================================================
+FAIL: test_one_changed_byte_is_refused (__main__.OpenTest.test_one_changed_byte_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/scripts/test_world_topology.py", line 99, in test_one_changed_byte_is_refused
+    with self.assertRaisesRegex(Refused, "topology.json"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

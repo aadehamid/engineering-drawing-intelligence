@@ -1,0 +1,9 @@
+control: line-ending-at-a-pump
+stage: restored
+test: LostPartTest.test_each_wrong_entry_is_named
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

@@ -1,0 +1,9 @@
+control: lost-line-not-noticed-by-its-tank
+stage: restored
+test: LostPartTest.test_a_lost_line_is_noticed_from_each_part_that_names_it
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

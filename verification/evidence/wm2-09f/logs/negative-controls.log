@@ -1,0 +1,22 @@
+check: WM2-PROJ-06/negative-controls
+revision: 9dd518baf8acb5f54b5270b69ba2e2727a26562f
+command: uv run --quiet --locked python scripts/world_topology_controls.py --logs <logs>/controls
+exit code: 0
+--- stdout ---
+changed-byte-accepted: noticed, and passes again
+missing-file-accepted: noticed, and passes again
+added-file-accepted: noticed, and passes again
+forbidden-word-accepted: noticed, and passes again
+kept-back-months-opened: noticed, and passes again
+shared-cases-not-asked: noticed, and passes again
+lost-line-not-noticed-by-its-tank: noticed, and passes again
+lost-line-not-noticed-by-its-customer: noticed, and passes again
+line-to-another-place: noticed, and passes again
+places-coupled-through-their-tank: noticed, and passes again
+line-ending-at-a-pump: noticed, and passes again
+customer-without-a-name: noticed, and passes again
+shut-line-still-carries: noticed, and passes again
+13 of 13 noticed
+
+--- stderr ---
+
